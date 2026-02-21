@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点点的奇妙之旅</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif CN", serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+        }
+
+        
+        .toc {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .toc h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            text-align: center;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .chapter-list {
+            list-style: none;
+        }
+        
+        .chapter-item {
+            margin-bottom: 15px;
+            animation: slideUp 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .chapter-item:nth-child(1) { animation-delay: 0.1s; }
+        .chapter-item:nth-child(2) { animation-delay: 0.15s; }
+        .chapter-item:nth-child(3) { animation-delay: 0.2s; }
+        .chapter-item:nth-child(4) { animation-delay: 0.25s; }
+        .chapter-item:nth-child(5) { animation-delay: 0.3s; }
+        .chapter-item:nth-child(6) { animation-delay: 0.35s; }
+        .chapter-item:nth-child(7) { animation-delay: 0.4s; }
+        .chapter-item:nth-child(8) { animation-delay: 0.45s; }
+        .chapter-item:nth-child(9) { animation-delay: 0.5s; }
+        .chapter-item:nth-child(10) { animation-delay: 0.55s; }
+        .chapter-item:nth-child(11) { animation-delay: 0.6s; }
+        .chapter-item:nth-child(12) { animation-delay: 0.65s; }
+        
+        .chapter-link {
+            display: block;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            font-size: 1.2em;
+        }
+        
+        .chapter-link:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .chapter-number {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="点点冒险">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.svg">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>点点的奇妙之旅</h1>
+            <p>一个关于友谊与勇气的温暖童话</p>
+        </div>
+        
+        <div class="toc">
+            <h2>📚 故事目录</h2>
+            <ul class="chapter-list">
+                <li class="chapter-item">
+                    <a href="chapter-1.html" class="chapter-link">
+                        <span class="chapter-number">第1章</span>
+                        遇见泡泡
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-2.html" class="chapter-link">
+                        <span class="chapter-number">第2章</span>
+                        珍珠的秘密
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-3.html" class="chapter-link">
+                        <span class="chapter-number">第3章</span>
+                        阿贝的承诺
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-4.html" class="chapter-link">
+                        <span class="chapter-number">第4章</span>
+                        莉莉的舞蹈
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-5.html" class="chapter-link">
+                        <span class="chapter-number">第5章</span>
+                        小墨的画作
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-6.html" class="chapter-link">
+                        <span class="chapter-number">第6章</span>
+                        闪闪的消息
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-7.html" class="chapter-link">
+                        <span class="chapter-number">第7章</span>
+                        阿壳的故事
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-8.html" class="chapter-link">
+                        <span class="chapter-number">第8章</span>
+                        糖糖的礼物
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-9.html" class="chapter-link">
+                        <span class="chapter-number">第9章</span>
+                        启程
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-10.html" class="chapter-link">
+                        <span class="chapter-number">第10章</span>
+                        黑暗海沟
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-11.html" class="chapter-link">
+                        <span class="chapter-number">第11章</span>
+                        迷雾森林
+                    </a>
+                </li>
+                <li class="chapter-item">
+                    <a href="chapter-12.html" class="chapter-link">
+                        <span class="chapter-number">第12章</span>
+                        彩虹珊瑚
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+        
+        // PWA 安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // 显示安装提示（可选）
+            console.log('PWA 可以安装');
+        });
+    </script>
+
+</body>
+</html>

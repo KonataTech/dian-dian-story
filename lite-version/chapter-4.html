@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第四章 莉莉的舞蹈 - 点点的奇妙之旅</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif CN", serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+        }
+
+        
+        .chapter {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .chapter h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .chapter p {
+            line-height: 2;
+            font-size: 1.1em;
+            text-indent: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .navigation {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .nav-center {
+            text-align: center;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .chapter {
+                padding: 25px;
+            }
+            
+            .chapter h2 {
+                font-size: 1.5em;
+            }
+            
+            .chapter p {
+                font-size: 1em;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="点点冒险">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.svg">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>点点的奇妙之旅</h1>
+            <p>一个关于友谊与勇气的温暖童话</p>
+        </div>
+        
+        <div class="chapter">
+            <h2>第四章 莉莉的舞蹈</h2>
+            
+            <div class="audio-player">
+                <button class="audio-btn" id="playBtn">
+                    <svg class="icon play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <svg class="icon pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: none;">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    <span class="audio-text">播放朗读</span>
+                </button>
+                <div class="audio-info">
+                    <span class="audio-duration">时长: 4分12秒</span>
+                </div>
+            </div>
+            
+            <audio id="chapterAudio" style="display: none;">
+                <source src="audio-placeholder.mp3" type="audio/mpeg">
+            </audio>
+            
+            <style>
+                .audio-player {
+                    margin: 25px 0;
+                    padding: 20px;
+                    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 15px;
+                }
+                
+                .audio-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 12px 24px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 1.1em;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    font-family: inherit;
+                }
+                
+                .audio-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+                }
+                
+                .icon {
+                    width: 20px;
+                    height: 20px;
+                    stroke-width: 2;
+                }
+                
+                .audio-info {
+                    color: #667eea;
+                    font-size: 0.95em;
+                }
+                
+                .audio-btn.playing .play-icon {
+                    display: none;
+                }
+                
+                .audio-btn.playing .pause-icon {
+                    display: block;
+                }
+                
+                @media (max-width: 768px) {
+                    .audio-player {
+                        flex-direction: column;
+                        text-align: center;
+                    }
+                    
+                    .audio-btn {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+            </style>
+            
+            <script>
+                const audio = document.getElementById('chapterAudio');
+                const playBtn = document.getElementById('playBtn');
+                const playIcon = playBtn.querySelector('.play-icon');
+                const pauseIcon = playBtn.querySelector('.pause-icon');
+                const audioText = playBtn.querySelector('.audio-text');
+                
+                playBtn.addEventListener('click', () => {
+                    if (audio.paused) {
+                        audio.play();
+                        playBtn.classList.add('playing');
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                        audioText.textContent = '暂停';
+                    } else {
+                        audio.pause();
+                        playBtn.classList.remove('playing');
+                        playIcon.style.display = 'block';
+                        pauseIcon.style.display = 'none';
+                        audioText.textContent = '播放朗读';
+                    }
+                });
+                
+                audio.addEventListener('ended', () => {
+                    playBtn.classList.remove('playing');
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    audioText.textContent = '播放朗读';
+                });
+            </script>
+
+            <p>有了阿贝的加入，小团队变得更加热闹了。四个好朋友每天都有新的冒险。</p><p>这天傍晚，点点望着远处渐渐变红的海面，突然想起了什么。</p><p>"我听说，在海的另一边，有一个地方，夕阳落下时特别美。"点点说。</p><p>"那我们去看看吧！"泡泡兴奋地提议。</p><p>于是，四个朋友一起出发了。他们游过珊瑚礁，穿过海草丛，来到了一片开阔的水域。</p><p>这里的海水清澈见底，阳光从上方洒下来，形成一道道金色的光柱。</p><p>"哇……"大家发出赞叹。</p><p>就在这时，他们看到了一个优雅的身影。</p><p>那是一只水母，身体透明如水晶，长长的触手像绸缎一样飘动。她在水中旋转、翻腾，动作优美得像在跳舞。</p><p>阳光穿过她透明的身体，折射出七彩的光芒。整个画面美得让人屏息。</p><p>"好美啊……"点点喃喃自语。</p><p>水母注意到了他们，停下了动作。她轻轻飘了过来，声音轻柔得像风。</p><p>"你们好，我叫莉莉。"</p><p>"你跳得真好看！"泡泡忍不住称赞。</p><p>莉莉微微一笑："谢谢。我喜欢跳舞，特别是在夕阳的时候。"</p><p>"为什么呢？"点点好奇地问。</p><p>"因为夕阳的光最温柔，"莉莉说，"它让整个世界都变得梦幻起来。我觉得，美好的事物值得用美好的方式去欣赏。"</p><p>说着，莉莉看向西边的天空。太阳正慢慢落下，天空被染成了橙红色。</p><p>"来，我带你们去最好的观景点。"莉莉说。</p><p>她带着大家游到了一处高高的岩石上。从这里看去，整个海面都被夕阳染成了金红色，波光粼粼，美得像一幅画。</p><p>"好美啊……"大家都看呆了。</p><p>"每一天的夕阳都是独一无二的，"莉莉轻声说，"就像每一天的我们，也都是独一无二的。"</p><p>点点若有所思。他想起了自己以前躲在沙子里的日子。那时候，他从来没有好好欣赏过世界的美。</p><p>"莉莉，你能教我跳舞吗？"点点突然问。</p><p>莉莉温柔地看着他："当然可以。不过，跳舞不是学动作，而是学会感受。"</p><p>"感受？"</p><p>"对，"莉莉说，"感受水流的方向，感受光影的变化，感受自己内心的节奏。当你真正感受到了，身体自然就会动起来。"</p><p>在莉莉的指导下，点点试着放松身体，跟随海流轻轻摆动。刚开始很笨拙，但慢慢地，他感受到了水的温柔，感受到了光的温暖。</p><p>泡泡和阿贝也加入进来。虽然阿贝的动作僵硬，泡泡总是太快，但没关系。他们都在享受这个过程。</p><p>夕阳完全落下时，莉莉为大家表演了一支完整的舞蹈。她的身体在水中飘动，触手画出优美的弧线，整个画面美得像一个梦。</p><p>"真希望能永远记住这一刻……"点点说。</p><p>"会的，"莉莉微笑，"美好的记忆会永远留在心里。"</p><p>那天晚上，点点做了一个美丽的梦。梦里，他也变成了一只优雅的水母，在夕阳下跳着舞。</p><p>虽然醒来后，他还是一只小花园鳗，但他学会了莉莉教给他的东西——学会欣赏美，学会感受生活中的美好瞬间。</p><p>从此以后，无论遇到什么困难，点点都会想起那个夕阳下的舞蹈，想起莉莉说的话：</p><p>"生活里处处都有美，只要你愿意去发现。"</p>
+            
+            <div class="navigation">
+                <div>
+                    <a href="chapter-3.html" class="nav-btn">⬅️ 上一章</a>
+                </div>
+                <div class="nav-center">
+                    <a href="index.html" class="nav-btn">📚 返回目录</a>
+                </div>
+                <div>
+                    <a href="chapter-5.html" class="nav-btn">下一章 ➡️</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+        
+        // PWA 安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // 显示安装提示（可选）
+            console.log('PWA 可以安装');
+        });
+    </script>
+
+</body>
+</html>

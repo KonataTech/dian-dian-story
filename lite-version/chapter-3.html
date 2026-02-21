@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第三章 阿贝的承诺 - 点点的奇妙之旅</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif CN", serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+        }
+
+        
+        .chapter {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .chapter h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .chapter p {
+            line-height: 2;
+            font-size: 1.1em;
+            text-indent: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .navigation {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .nav-center {
+            text-align: center;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .chapter {
+                padding: 25px;
+            }
+            
+            .chapter h2 {
+                font-size: 1.5em;
+            }
+            
+            .chapter p {
+                font-size: 1em;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="点点冒险">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.svg">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>点点的奇妙之旅</h1>
+            <p>一个关于友谊与勇气的温暖童话</p>
+        </div>
+        
+        <div class="chapter">
+            <h2>第三章 阿贝的承诺</h2>
+            
+            <div class="audio-player">
+                <button class="audio-btn" id="playBtn">
+                    <svg class="icon play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <svg class="icon pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: none;">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    <span class="audio-text">播放朗读</span>
+                </button>
+                <div class="audio-info">
+                    <span class="audio-duration">时长: 4分24秒</span>
+                </div>
+            </div>
+            
+            <audio id="chapterAudio" style="display: none;">
+                <source src="audio-placeholder.mp3" type="audio/mpeg">
+            </audio>
+            
+            <style>
+                .audio-player {
+                    margin: 25px 0;
+                    padding: 20px;
+                    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 15px;
+                }
+                
+                .audio-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 12px 24px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 1.1em;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    font-family: inherit;
+                }
+                
+                .audio-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+                }
+                
+                .icon {
+                    width: 20px;
+                    height: 20px;
+                    stroke-width: 2;
+                }
+                
+                .audio-info {
+                    color: #667eea;
+                    font-size: 0.95em;
+                }
+                
+                .audio-btn.playing .play-icon {
+                    display: none;
+                }
+                
+                .audio-btn.playing .pause-icon {
+                    display: block;
+                }
+                
+                @media (max-width: 768px) {
+                    .audio-player {
+                        flex-direction: column;
+                        text-align: center;
+                    }
+                    
+                    .audio-btn {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+            </style>
+            
+            <script>
+                const audio = document.getElementById('chapterAudio');
+                const playBtn = document.getElementById('playBtn');
+                const playIcon = playBtn.querySelector('.play-icon');
+                const pauseIcon = playBtn.querySelector('.pause-icon');
+                const audioText = playBtn.querySelector('.audio-text');
+                
+                playBtn.addEventListener('click', () => {
+                    if (audio.paused) {
+                        audio.play();
+                        playBtn.classList.add('playing');
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                        audioText.textContent = '暂停';
+                    } else {
+                        audio.pause();
+                        playBtn.classList.remove('playing');
+                        playIcon.style.display = 'block';
+                        pauseIcon.style.display = 'none';
+                        audioText.textContent = '播放朗读';
+                    }
+                });
+                
+                audio.addEventListener('ended', () => {
+                    playBtn.classList.remove('playing');
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    audioText.textContent = '播放朗读';
+                });
+            </script>
+
+            <p>点点、泡泡和珍珠已经成为了最好的朋友。他们每天都在一起玩耍、探险、分享快乐。</p><p>这天，他们正在一片珊瑚礁附近玩耍。突然，海水变得不太平静。远处传来一阵阵沉闷的响声。</p><p>"是什么声音？"点点担心地问。</p><p>珍珠皱起眉头，仔细感知着海流的变化。"不好！是大浪要来了！"</p><p>果然，远处的海面开始翻滚，一个巨大的浪涛正朝他们涌来！</p><p>"快跑！"泡泡喊道。</p><p>但这时，点点发现附近还有几只小鱼苗！他们太小了，根本游不快！</p><p>"我们不能丢下他们！"点点着急地说。</p><p>就在这危急时刻，一个红色的身影挡在了他们前面。</p><p>是一只大螃蟹！他有着坚硬的红色外壳和一对巨大的钳子。</p><p>"别怕！"螃蟹大声说，"我来保护你们！"</p><p>只见他找到一块巨大的石头，用力举了起来！随着大浪袭来，螃蟹顶着石头，为大家挡住了最凶猛的冲击！</p><p>哗啦——！巨浪打在石头上，溅起无数水花！螃蟹的身体在颤抖，但他咬着牙，坚持着！</p><p>"快！趁现在！"螃蟹喊道。</p><p>泡泡和珍珠赶紧带着小鱼苗们躲到了安全的珊瑚缝隙里。点点也想跟去，但他回头看了看还在坚持的螃蟹。</p><p>"你也快来啊！"点点喊道。</p><p>"马上！"螃蟹说。但浪太大了，石头开始摇晃！</p><p>点点咬咬牙，游了回去。他身体虽小，但也用力顶住石头的一角。</p><p>"你在干什么？太危险了！"螃蟹惊讶地说。</p><p>"朋友要互相帮助！"点点用尽全力喊道。</p><p>螃蟹愣了一下，然后笑了："好样的！那我们一起坚持！"</p><p>在他们的共同努力下，终于撑过了最猛烈的浪潮。当海水恢复平静，螃蟹才放下石头，累得坐在地上大口喘气。</p><p>"谢谢你救了我们！"大家围过来说。</p><p>"不用谢，"螃蟹摆摆钳子，"保护大家是我应该做的。"</p><p>"你叫什么名字？"泡泡问。</p><p>"我叫阿贝。"螃蟹说，"我住在附近的岩石下。"</p><p>"阿贝真勇敢！"小鱼苗们崇拜地说。</p><p>阿贝有点不好意思地挠挠头："其实……我也会害怕。刚才浪来的时候，我的钳子都在发抖。"</p><p>"但你还是保护了大家。"珍珠温柔地说，"这才是真正的勇敢。"</p><p>"是啊，"点点点点头，"勇敢不是不害怕，而是即使害怕也去做对的事情。"</p><p>阿贝看着这群新认识的朋友，心里暖暖的。</p><p>"其实我一直一个人住，"阿贝说，"我力气大，外壳硬，但是……我不太会说话，交不到朋友。"</p><p>"那现在呢？"泡泡笑着说，"我们都是你的朋友啊！"</p><p>"真的？"阿贝的眼睛亮了起来。</p><p>"当然！"大家异口同声地说。</p><p>从那天起，阿贝加入了这个小团队。虽然他动作笨拙，说话直接，但大家都很喜欢他。</p><p>因为他们知道，有阿贝在，就有了最可靠的保护。不是因为他的力气大、壳硬，而是因为他有一颗愿意为朋友挺身而出的心。</p><p>那天晚上，阿贝在自己的岩石下躺着，回想着白天的事。</p><p>"我也有朋友了……"他喃喃自语，钳子下意识地握紧又松开。</p><p>从小到大，大家都怕他的钳子，躲着他。但现在，有一群朋友，他们不怕他，反而信任他、依靠他。</p><p>阿贝在心里默默发誓：我一定会保护好大家！这是我的承诺！</p><p>而这个承诺，他会用一生来守护。</p>
+            
+            <div class="navigation">
+                <div>
+                    <a href="chapter-2.html" class="nav-btn">⬅️ 上一章</a>
+                </div>
+                <div class="nav-center">
+                    <a href="index.html" class="nav-btn">📚 返回目录</a>
+                </div>
+                <div>
+                    <a href="chapter-4.html" class="nav-btn">下一章 ➡️</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+        
+        // PWA 安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // 显示安装提示（可选）
+            console.log('PWA 可以安装');
+        });
+    </script>
+
+</body>
+</html>

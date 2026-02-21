@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点点的奇妙之旅 - 童话故事</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #FFF8F0;
+            --color-surface: #FFFFFF;
+            --color-primary: #2C3E50;
+            --color-secondary: #7F8C8D;
+            --color-accent: #3498DB;
+            --color-warm: #E67E22;
+            --color-pink: #FFB6C1;
+            --color-blue: #87CEEB;
+            --spacing: 8px;
+            --radius: 16px;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE4E1 100%);
+            color: var(--color-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: calc(var(--spacing) * 3) calc(var(--spacing) * 2);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* 封面 */
+        .book-cover {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            border-radius: var(--radius);
+            padding: calc(var(--spacing) * 8) calc(var(--spacing) * 4);
+            text-align: center;
+            box-shadow: var(--shadow-hover);
+            margin-bottom: calc(var(--spacing) * 6);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-20px, -20px) rotate(5deg); }
+        }
+
+        .book-cover h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: calc(var(--spacing) * 2);
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .book-cover .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .book-cover .characters {
+            margin-top: calc(var(--spacing) * 4);
+            font-size: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 目录 */
+        .toc {
+            background: var(--color-surface);
+            border-radius: var(--radius);
+            padding: calc(var(--spacing) * 5);
+            box-shadow: var(--shadow);
+            margin-bottom: calc(var(--spacing) * 4);
+        }
+
+        .toc h2 {
+            font-size: 28px;
+            margin-bottom: calc(var(--spacing) * 3);
+            color: var(--color-accent);
+            text-align: center;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-item {
+            padding: calc(var(--spacing) * 2);
+            margin-bottom: calc(var(--spacing));
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .toc-item:hover {
+            background: var(--color-bg);
+            transform: translateX(8px);
+        }
+
+        .toc-item .chapter-num {
+            font-weight: 600;
+            color: var(--color-accent);
+            margin-right: calc(var(--spacing) * 2);
+            font-size: 14px;
+        }
+
+        .toc-item .chapter-title {
+            flex: 1;
+            font-size: 16px;
+        }
+
+        /* 章节 */
+        .chapter {
+            background: var(--color-surface);
+            border-radius: var(--radius);
+            padding: calc(var(--spacing) * 6);
+            box-shadow: var(--shadow);
+            margin-bottom: calc(var(--spacing) * 4);
+            display: none;
+        }
+
+        .chapter.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter h2 {
+            font-size: 32px;
+            margin-bottom: calc(var(--spacing) * 4);
+            color: var(--color-accent);
+            text-align: center;
+            position: relative;
+            padding-bottom: calc(var(--spacing) * 2);
+        }
+
+        .chapter h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--color-warm);
+            border-radius: 2px;
+        }
+
+        .chapter p {
+            font-size: 18px;
+            margin-bottom: calc(var(--spacing) * 3);
+            text-indent: 2em;
+            line-height: 2;
+        }
+
+        .chapter p:first-of-type {
+            color: var(--color-secondary);
+            font-style: italic;
+            text-indent: 0;
+            text-align: center;
+            margin-bottom: calc(var(--spacing) * 4);
+        }
+
+        /* 导航按钮 */
+        .nav-buttons {
+            display: flex;
+            gap: calc(var(--spacing) * 2);
+            justify-content: space-between;
+            margin-top: calc(var(--spacing) * 4);
+        }
+
+        .nav-button {
+            padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: calc(var(--spacing));
+        }
+
+        .nav-button:hover {
+            background: #2980B9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .nav-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .nav-button:disabled:hover {
+            background: var(--color-accent);
+            transform: none;
+        }
+
+        /* 结束页 */
+        .ending {
+            text-align: center;
+            padding: calc(var(--spacing) * 8);
+            background: linear-gradient(135deg, #F093FB 0%, #F5576C 100%);
+            border-radius: var(--radius);
+            color: white;
+            box-shadow: var(--shadow-hover);
+        }
+
+        .ending h3 {
+            font-size: 36px;
+            margin-bottom: calc(var(--spacing) * 3);
+        }
+
+        .ending p {
+            font-size: 18px;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+
+        .ending .emoji {
+            font-size: 48px;
+            margin: calc(var(--spacing) * 3) 0;
+        }
+
+        /* 返回目录按钮 */
+        .back-to-toc {
+            position: fixed;
+            bottom: calc(var(--spacing) * 3);
+            right: calc(var(--spacing) * 3);
+            width: 56px;
+            height: 56px;
+            background: var(--color-accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow-hover);
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .back-to-toc:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.15);
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: calc(var(--spacing) * 2) calc(var(--spacing));
+            }
+
+            .book-cover h1 {
+                font-size: 32px;
+            }
+
+            .chapter {
+                padding: calc(var(--spacing) * 3);
+            }
+
+            .chapter h2 {
+                font-size: 24px;
+            }
+
+            .chapter p {
+                font-size: 16px;
+            }
+
+            .back-to-toc {
+                width: 48px;
+                height: 48px;
+                bottom: calc(var(--spacing) * 2);
+                right: calc(var(--spacing) * 2);
+            }
+        }
+
+        /* 进度条 */
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(52, 152, 219, 0.2);
+            z-index: 1001;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--color-accent);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="container">
+        <!-- 封面 -->
+        <div class="book-cover">
+            <h1>点点的奇妙之旅</h1>
+            <p class="subtitle">一个关于友谊与勇气的温暖童话</p>
+            <div class="characters">🐠 ⭐ 🦀 🪼 🐟</div>
+        </div>
+
+        <!-- 目录 -->
+        <div class="toc" id="toc">
+            <h2>目录</h2>
+            <ul class="toc-list">
+                <li class="toc-item" onclick="showChapter(1)">
+                    <span class="chapter-num">第一章</span>
+                    <span class="chapter-title">遇见泡泡</span>
+                </li>
+                <li class="toc-item" onclick="showChapter(2)">
+                    <span class="chapter-num">第二章</span>
+                    <span class="chapter-title">珍珠的秘密</span>
+                </li>
+                <li class="toc-item" onclick="showChapter(3)">
+                    <span class="chapter-num">第三章</span>
+                    <span class="chapter-title">阿贝的承诺</span>
+                </li>
+                <li class="toc-item" onclick="showChapter(4)">
+                    <span class="chapter-num">第四章</span>
+                    <span class="chapter-title">莉莉的舞蹈</span>
+                </li>
+                <li class="toc-item" onclick="showChapter(5)">
+                    <span class="chapter-num">第五章</span>
+                    <span class="chapter-title">寻找彩虹珊瑚</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 章节内容会通过 JS 动态显示 -->
+        <div id="chaptersContainer"></div>
+    </div>
+
+    <!-- 返回目录按钮 -->
+    <button class="back-to-toc" id="backToToc" onclick="backToToc()" style="display: none;">
+        📖
+    </button>
+
+    <script>
+        // 章节数据
+        const chapters = [
+            {
+                title: "第一章：遇见泡泡",
+                content: `
+                    <p>在蔚蓝的大海深处，有一片柔软的沙地。那里住着一条小花园鳗，名叫点点。</p>
+                    <p>点点的身上有淡淡的斑点花纹，就像天上的小星星洒在了她身上。她最喜欢做的事，就是把身体埋在温暖的沙子里，只露出小小的脑袋，静静地观察着海底世界的一切。</p>
+                    <p>"真美啊……"点点轻声说道，看着珊瑚礁上五颜六色的小鱼游来游去。</p>
+                    <p>但点点有一个小秘密——她其实很想和那些小鱼成为朋友，可是她太害羞了，总是不敢离开自己的沙地。</p>
+                    <p>这天，一条橙白相间的小丑鱼游了过来。他有着圆圆的眼睛和灿烂的笑容。</p>
+                    <p>"嗨！你好呀！我叫泡泡！"小丑鱼热情地打招呼。</p>
+                    <p>点点吓了一跳，把身体缩得更深了。只有两只眼睛露在沙子外面。</p>
+                    <p>"别害怕！"泡泡笑着说，"我看你总是一个人，想和你做朋友！"</p>
+                    <p>"真……真的吗？"点点小声问。</p>
+                    <p>"当然啦！走，我带你去看看我的家！那里有好多有趣的东西！"</p>
+                    <p>点点犹豫了一下。她从来没有离开过这片沙地。但是泡泡的笑容那么温暖，让她鼓起了勇气。</p>
+                    <p>"好……好吧！"</p>
+                    <p>点点慢慢地从沙子里钻出来，第一次完全展现出自己细长优雅的身体。她跟着泡泡游向珊瑚礁。</p>
+                    <p>在珊瑚礁里，点点看到了从未见过的奇妙景象——五彩斑斓的珊瑚、躲在石缝里的小虾、在水中飘舞的海草……</p>
+                    <p>"这就是我的世界！"泡泡自豪地说，"怎么样，很棒吧？"</p>
+                    <p>点点的眼睛亮晶晶的："太美了！谢谢你，泡泡！"</p>
+                    <p>从那天起，点点有了她的第一个好朋友。她发现，原来离开舒适区，也可以收获这么多美好。</p>
+                `
+            },
+            {
+                title: "第二章：珍珠的秘密",
+                content: `
+                    <p>泡泡常常带点点去探索新地方。这天，他们遇到了一只粉色的小海星，正趴在一块光滑的岩石上。</p>
+                    <p>"珍珠姐姐！"泡泡挥着鳍打招呼。</p>
+                    <p>"泡泡，还有……这位是？"珍珠温柔地看向点点。</p>
+                    <p>"我……我叫点点。"点点有些紧张。</p>
+                    <p>珍珠笑了："别紧张，小点点。我能看出来，你是一个很特别的孩子。"</p>
+                    <p>"特别？"点点不解，"我只是一条普通的花园鳗……"</p>
+                    <p>"不，你不普通。"珍珠说，"你知道吗？每个生命都有属于自己的光芒。有些人的光很耀眼，有些人的光很柔和。但无论哪种光，都是独一无二的。"</p>
+                    <p>点点低下头："可是我总是很害怕……害怕和别人说话，害怕尝试新事物……"</p>
+                    <p>珍珠伸出一只触手，轻轻碰了碰点点："害怕没有关系。勇气不是不害怕，而是即使害怕，也愿意尝试。"</p>
+                    <p>"真的吗？"</p>
+                    <p>"当然。你看，你不就做到了吗？你离开了沙地，交到了朋友，看到了新的世界。这就是勇气啊。"</p>
+                    <p>点点想了想，觉得珍珠说得对。她确实做到了一些以前不敢做的事情。</p>
+                    <p>"珍珠姐姐，你怎么知道这么多？"点点好奇地问。</p>
+                    <p>珍珠看向远方的海面，那里阳光透过水面洒下来，闪闪发光。</p>
+                    <p>"因为我也曾经很害怕。我怕离开岩石，怕面对海流。但后来我发现，每一次迈出的小步，都让我变得更强大。"</p>
+                    <p>"那现在呢？"</p>
+                    <p>"现在我知道了，内心的宁静和力量，才是最珍贵的宝藏。"珍珠微笑着说，"而这些，都藏在每个人的心里。"</p>
+                    <p>那天，点点学会了一个重要的道理：勇气就在自己心中，只需要慢慢找到它。</p>
+                `
+            },
+            {
+                title: "第三章：阿贝的承诺",
+                content: `
+                    <p>有一天，大海变得不太平静。海浪一阵阵涌来，小鱼们都躲进了珊瑚礁的缝隙里。</p>
+                    <p>点点紧张地看着周围："这……这是怎么了？"</p>
+                    <p>"可能是潮汐变了。"泡泡说，"我们也快找个地方躲躲吧。"</p>
+                    <p>就在这时，一个红色的身影快速地横着跑了过来。</p>
+                    <p>"大家别怕！有我在！"</p>
+                    <p>那是一只小螃蟹，有着鲜红的壳和两只大大的钳子。他的名字叫阿贝。</p>
+                    <p>阿贝站在一块大石头上，举起钳子："我来保护大家！"</p>
+                    <p>"阿贝，你一个人怎么行？"珍珠担心地说。</p>
+                    <p>"没关系！"阿贝拍着胸脯，"我虽然跑起来有点笨，但我很强壮的！"</p>
+                    <p>话音刚落，一个更大的浪头涌来。阿贝用身体挡住了几条小鱼，但自己却被冲翻了。</p>
+                    <p>"阿贝！"大家叫道。</p>
+                    <p>阿贝摇摇晃晃地爬起来："我没事……咳咳……"</p>
+                    <p>点点看着阿贝，心里涌起一股暖流。她游到阿贝身边："我们一起吧！"</p>
+                    <p>"什么？"阿贝惊讶地看着她。</p>
+                    <p>"你说过要保护大家，但你不必一个人承担。"点点说，"让我们一起面对！"</p>
+                    <p>泡泡和珍珠也游了过来："对！我们是朋友！"</p>
+                    <p>四个小伙伴手拉手（或者说，钳、鳍、触手拉在一起），一起抵挡着海浪。虽然还是很艰难，但他们谁也没有放弃。</p>
+                    <p>终于，海浪渐渐平息了。</p>
+                    <p>阿贝看着大家，眼眶红红的："谢谢你们……我以为只有我一个人才能保护大家。"</p>
+                    <p>珍珠摇摇头："真正的力量，来自团结和友谊。"</p>
+                    <p>"那我保证，"阿贝郑重地说，"以后无论遇到什么困难，我都会和大家一起面对！"</p>
+                    <p>"我也保证！"点点说。</p>
+                    <p>"我也是！"泡泡和珍珠齐声说道。</p>
+                    <p>从那天起，他们的友谊变得更加深厚了。</p>
+                `
+            },
+            {
+                title: "第四章：莉莉的舞蹈",
+                content: `
+                    <p>风波过后，海底又恢复了宁静。一天傍晚，一个透明的身影在水中优雅地飘舞着。</p>
+                    <p>那是一只水母，名叫莉莉。她的身体像透明的绸缎，触手在水中划出美丽的弧线。</p>
+                    <p>"好美啊……"点点痴痴地看着。</p>
+                    <p>莉莉注意到了她，微笑着游过来："你好，小点点。我听泡泡说起过你。"</p>
+                    <p>"你……你认识我？"点点有些不好意思。</p>
+                    <p>"当然。"莉莉说，"泡泡说你是一个很特别的朋友。想不想看点更美的东西？"</p>
+                    <p>"当然想！"点点的眼睛亮了。</p>
+                    <p>莉莉带着点点游向了海底的一处高地。那里，太阳的光芒透过层层海水，在水中形成了一道道光柱。小鱼们在光柱中游动，整个画面就像一幅会动的画。</p>
+                    <p>"这是海底的日落。"莉莉轻声说，"每天这个时候，我都会来这里。"</p>
+                    <p>点点看得入了神："原来世界可以这么美……"</p>
+                    <p>"是啊。"莉莉开始在光柱中翩翩起舞，"美好的事物一直都在，只是需要我们用心去发现。"</p>
+                    <p>点点跟着莉莉的动作，也试着在水中摆动身体。虽然花园鳗的身体很长，不像水母那么灵活，但点点发现，自己也可以舞出属于自己的美。</p>
+                    <p>"每个人都有自己的美。"莉莉说，"你的美，就在你的真诚和善良里。"</p>
+                    <p>那个傍晚，点点和莉莉一起在光柱中舞蹈，珊瑚摇曳，小鱼伴奏，整个海底都沉浸在一片温柔的美好中。</p>
+                    <p>回去的路上,点点想：我真幸运，能遇到这么多好朋友。每个朋友都教会了我不同的东西——泡泡教我勇敢尝试，珍珠教我找到内心的力量，阿贝教我团结的重要，莉莉教我欣赏美好。</p>
+                    <p>"我想永远和大家在一起。"点点在心里默默许愿。</p>
+                `
+            },
+            {
+                title: "第五章：寻找彩虹珊瑚",
+                content: `
+                    <p>又是一个明媚的早晨。点点和往常一样，在自己的沙地旁等着朋友们。</p>
+                    <p>"点点！大新闻！"泡泡兴奋地游来。</p>
+                    <p>"什么新闻？"点点好奇地问。</p>
+                    <p>"我听老海龟爷爷说，在遥远的海底深处，有一片彩虹珊瑚！"泡泡的眼睛闪闪发光，"那里的珊瑚有七种颜色，在阳光下会发出最美的光芒！"</p>
+                    <p>"真的吗？"莉莉也游了过来，"我一直梦想能看到彩虹珊瑚！"</p>
+                    <p>珍珠思考着："但那里很远，路上可能会遇到很多危险……"</p>
+                    <p>"我不怕！"阿贝挥舞着钳子，"有我保护大家！"</p>
+                    <p>大家都看向点点："点点，你呢？"</p>
+                    <p>点点想起了这些天和朋友们在一起的美好时光。她深吸了一口气："我也想去！和大家在一起，我什么都不怕！"</p>
+                    <p>"太好了！"泡泡欢呼，"那我们明天就出发！"</p>
+                    <p>第二天清晨，五个小伙伴开始了他们的冒险之旅。</p>
+                    <p>他们穿过了幽暗的海沟，那里一片漆黑，什么都看不见。</p>
+                    <p>"好可怕……"点点有些害怕。</p>
+                    <p>"别怕，拉着我的手。"珍珠温柔地说。</p>
+                    <p>五个小伙伴手拉手，在黑暗中慢慢前进。突然，前方出现了一点点光亮——那是阿贝壳上反射的微光。</p>
+                    <p>"跟着我的光走！"阿贝说。</p>
+                    <p>就这样，他们平安穿过了海沟。</p>
+                    <p>接下来，他们遇到了湍急的海流。水流很急，把他们冲得东倒西歪。</p>
+                    <p>"抓紧彼此！"泡泡大喊。</p>
+                    <p>莉莉用长长的触手把大家连在一起，形成了一个小团队。他们齐心协力，终于冲出了急流。</p>
+                    <p>当他们累得筋疲力尽时，珍珠说："休息一下吧。"</p>
+                    <p>大家躺在一片柔软的海草上，看着头顶游过的鱼群。</p>
+                    <p>"你们说，"点点突然开口，"彩虹珊瑚真的存在吗？"</p>
+                    <p>"不知道。"泡泡诚实地说，"但这不重要了。"</p>
+                    <p>"为什么？"莉莉问。</p>
+                    <p>"因为……"泡泡看着大家，笑了，"和你们一起冒险，本身就是最美好的事情了。"</p>
+                    <p>阿贝点点头："没错！我们一起穿越了黑暗，战胜了急流，这些回忆比什么珊瑚都珍贵！"</p>
+                    <p>珍珠温柔地说："真正的宝藏，不是目的地，而是旅途中彼此的陪伴。"</p>
+                    <p>"可是……"点点笑着说，"我们还是继续找找吧！都走了这么远了！"</p>
+                    <p>大家都笑了起来。</p>
+                    <p>又游了很久，前方突然出现了一片光亮。当他们游近时，眼前的景象让所有人都惊呆了——</p>
+                    <p>那是一片真正的彩虹珊瑚！红、橙、黄、绿、青、蓝、紫，七种颜色的珊瑚错落有致地生长着，阳光透过海水照射下来，整片珊瑚礁闪耀着梦幻般的光芒！</p>
+                    <p>"我们找到了！"泡泡欢呼。</p>
+                    <p>"太美了……"莉莉在彩虹珊瑚间翩翩起舞。</p>
+                    <p>阿贝激动得挥舞着钳子。珍珠闪闪发光，像是在回应着珊瑚的光芒。</p>
+                    <p>点点静静地看着眼前的一切，心中充满了幸福。</p>
+                    <p>"你们知道吗？"她轻声说，"彩虹珊瑚确实很美，但对我来说，最美的彩虹，是你们。"</p>
+                    <p>泡泡的热情就像红色，充满活力。珍珠的温柔就像橙色，温暖人心。阿贝的勇敢就像黄色,明亮耀眼。莉莉的优雅就像紫色，梦幻而美丽。</p>
+                    <p>而她自己，也许是其中的一种颜色。</p>
+                    <p>"我们就像彩虹一样，"点点说，"每个人都有自己的颜色，但只有在一起，才能成为最美的彩虹。"</p>
+                    <p>五个小伙伴紧紧地拥抱在一起（虽然形状各异，但心意相通）。</p>
+                    <p>"那我们永远都是朋友，好吗？"泡泡说。</p>
+                    <p>"永远。"大家齐声说道。</p>
+                    <p>在彩虹珊瑚的光芒中，五个小伙伴许下了他们的约定——无论将来走到哪里，遇到什么，他们永远都是最好的朋友。</p>
+                `
+            }
+        ];
+
+        let currentChapter = -1;
+        const totalChapters = chapters.length;
+
+        // 渲染所有章节
+        function renderChapters() {
+            const container = document.getElementById('chaptersContainer');
+            chapters.forEach((chapter, index) => {
+                const chapterDiv = document.createElement('div');
+                chapterDiv.className = 'chapter';
+                chapterDiv.id = `chapter${index + 1}`;
+                chapterDiv.innerHTML = `
+                    <h2>${chapter.title}</h2>
+                    ${chapter.content}
+                    <div class="nav-buttons">
+                        <button class="nav-button" onclick="prevChapter()" ${index === 0 ? 'disabled' : ''}>
+                            ← 上一章
+                        </button>
+                        <button class="nav-button" onclick="nextChapter()">
+                            ${index === totalChapters - 1 ? '完成阅读 ✨' : '下一章 →'}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(chapterDiv);
+            });
+
+            // 添加结束页
+            const ending = document.createElement('div');
+            ending.className = 'chapter ending';
+            ending.id = 'ending';
+            ending.innerHTML = `
+                <h3>全文完</h3>
+                <div class="emoji">🌈 ✨ 💫</div>
+                <p>献给所有相信友谊、勇气和美好的孩子们</p>
+                <p>愿你们都能找到属于自己的彩虹</p>
+                <div style="margin-top: 32px;">
+                    <button class="nav-button" onclick="backToToc()">
+                        返回目录
+                    </button>
+                </div>
+            `;
+            container.appendChild(ending);
+        }
+
+        function showChapter(num) {
+            // 隐藏目录
+            document.getElementById('toc').style.display = 'none';
+            
+            // 隐藏所有章节
+            document.querySelectorAll('.chapter').forEach(ch => ch.classList.remove('active'));
+            
+            // 显示指定章节
+            document.getElementById(`chapter${num}`).classList.add('active');
+            currentChapter = num;
+            
+            // 显示返回目录按钮
+            document.getElementById('backToToc').style.display = 'flex';
+            
+            // 更新进度
+            updateProgress();
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextChapter() {
+            if (currentChapter < totalChapters) {
+                showChapter(currentChapter + 1);
+            } else {
+                // 显示结束页
+                document.querySelectorAll('.chapter').forEach(ch => ch.classList.remove('active'));
+                document.getElementById('ending').classList.add('active');
+                updateProgress();
+            }
+        }
+
+        function prevChapter() {
+            if (currentChapter > 1) {
+                showChapter(currentChapter - 1);
+            }
+        }
+
+        function backToToc() {
+            // 隐藏所有章节
+            document.querySelectorAll('.chapter').forEach(ch => ch.classList.remove('active'));
+            
+            // 显示目录
+            document.getElementById('toc').style.display = 'block';
+            
+            // 隐藏返回按钮
+            document.getElementById('backToToc').style.display = 'none';
+            
+            currentChapter = -1;
+            updateProgress();
+            
+            // 滚动到顶部
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateProgress() {
+            const progress = currentChapter === -1 ? 0 : (currentChapter / (totalChapters + 1)) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        // 初始化
+        renderChapters();
+    </script>
+</body>
+</html>

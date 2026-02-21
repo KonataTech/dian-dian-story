@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第七章 阿壳的故事 - 点点的奇妙之旅</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif CN", serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+        }
+
+        
+        .chapter {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .chapter h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .chapter p {
+            line-height: 2;
+            font-size: 1.1em;
+            text-indent: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .navigation {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .nav-center {
+            text-align: center;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .chapter {
+                padding: 25px;
+            }
+            
+            .chapter h2 {
+                font-size: 1.5em;
+            }
+            
+            .chapter p {
+                font-size: 1em;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="点点冒险">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.svg">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>点点的奇妙之旅</h1>
+            <p>一个关于友谊与勇气的温暖童话</p>
+        </div>
+        
+        <div class="chapter">
+            <h2>第七章 阿壳的故事</h2>
+            
+            <div class="audio-player">
+                <button class="audio-btn" id="playBtn">
+                    <svg class="icon play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <svg class="icon pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: none;">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    <span class="audio-text">播放朗读</span>
+                </button>
+                <div class="audio-info">
+                    <span class="audio-duration">时长: 4分2秒</span>
+                </div>
+            </div>
+            
+            <audio id="chapterAudio" style="display: none;">
+                <source src="audio-placeholder.mp3" type="audio/mpeg">
+            </audio>
+            
+            <style>
+                .audio-player {
+                    margin: 25px 0;
+                    padding: 20px;
+                    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 15px;
+                }
+                
+                .audio-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 12px 24px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 1.1em;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    font-family: inherit;
+                }
+                
+                .audio-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+                }
+                
+                .icon {
+                    width: 20px;
+                    height: 20px;
+                    stroke-width: 2;
+                }
+                
+                .audio-info {
+                    color: #667eea;
+                    font-size: 0.95em;
+                }
+                
+                .audio-btn.playing .play-icon {
+                    display: none;
+                }
+                
+                .audio-btn.playing .pause-icon {
+                    display: block;
+                }
+                
+                @media (max-width: 768px) {
+                    .audio-player {
+                        flex-direction: column;
+                        text-align: center;
+                    }
+                    
+                    .audio-btn {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+            </style>
+            
+            <script>
+                const audio = document.getElementById('chapterAudio');
+                const playBtn = document.getElementById('playBtn');
+                const playIcon = playBtn.querySelector('.play-icon');
+                const pauseIcon = playBtn.querySelector('.pause-icon');
+                const audioText = playBtn.querySelector('.audio-text');
+                
+                playBtn.addEventListener('click', () => {
+                    if (audio.paused) {
+                        audio.play();
+                        playBtn.classList.add('playing');
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                        audioText.textContent = '暂停';
+                    } else {
+                        audio.pause();
+                        playBtn.classList.remove('playing');
+                        playIcon.style.display = 'block';
+                        pauseIcon.style.display = 'none';
+                        audioText.textContent = '播放朗读';
+                    }
+                });
+                
+                audio.addEventListener('ended', () => {
+                    playBtn.classList.remove('playing');
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    audioText.textContent = '播放朗读';
+                });
+            </script>
+
+            <p>出发的前一天晚上，七个朋友聚在一起，围成一圈。大家都有点紧张，又有点兴奋。</p><p>"我们真的要去那么远的地方吗？"小墨小声问。</p><p>"是啊，"点点说，"有点害怕，但更多的是期待。"</p><p>就在这时，一个苍老的声音传来："年轻的朋友们，你们要去哪里啊？"</p><p>大家转过头，看到一只大海螺慢慢爬过来。他的壳上有精美的螺旋花纹，看起来年纪很大了。</p><p>"您好！"大家礼貌地打招呼。</p><p>"我叫阿壳，"海螺说，"在这片海域住了很多很多年了。听你们的对话，似乎要去冒险？"</p><p>"是的！"闪闪兴奋地说，"我们要去寻找彩虹珊瑚！"</p><p>"彩虹珊瑚……"阿壳的声音变得悠远，"好久没有听到这个名字了。"</p><p>"您知道彩虹珊瑚？"珍珠惊讶地问。</p><p>"当然，"阿壳慢慢坐下，"那是很久很久以前的事了……"</p><p>大家都围了过来，想听阿壳的故事。</p><p>"那时候，我还年轻，"阿壳开始讲述，"也像你们一样，有一群好朋友。我们听说了彩虹珊瑚的传说，也决定一起去寻找。"</p><p>"那你们找到了吗？"泡泡迫不及待地问。</p><p>"找到了，"阿壳说，"但路途非常艰难。我们遇到了可怕的海流，经历了漆黑的深海，还在海草森林里迷路了整整三天。"</p><p>"那后来呢？"点点紧张地问。</p><p>"后来，"阿壳笑了，"我们明白了一个道理——彩虹珊瑚的美，不在于珊瑚本身，而在于一起寻找它的过程。"</p><p>"当我们历经千辛万苦终于找到彩虹珊瑚的时候，我们发现，最美的不是那七彩的光芒，而是一路上我们互相扶持、共同成长的记忆。"</p><p>"那些困难让我们学会了勇敢，那些迷茫让我们学会了信任，那些危险让我们明白了，真正的友谊，是无论多艰难都不会放弃彼此。"</p><p>大家静静地听着，若有所思。</p><p>"所以，"阿壳看着这群年轻的朋友，"你们要去寻找彩虹珊瑚，我很支持。但请记住，无论你们找到了什么，最珍贵的宝藏，已经在你们身边了。"</p><p>"是什么？"点点问。</p><p>阿壳伸出他的触角，轻轻点了点点点的心："是你们彼此。"</p><p>"真正的友谊，比任何宝藏都珍贵。而这次旅程，会让你们的友谊变得更加坚固。"</p><p>"阿壳爷爷，"莉莉说，"您愿意和我们一起去吗？"</p><p>阿壳摇摇头："我老了，走不动了。但我的心会和你们在一起。"</p><p>说着，阿壳从壳里拿出一颗发光的珠子。</p><p>"这是深海夜明珠，"阿壳说，"当年我们找到彩虹珊瑚时带回来的。它会在黑暗中发光，为你们指引方向。"</p><p>珍珠小心地接过夜明珠："谢谢您，阿壳爷爷。"</p><p>"去吧，孩子们，"阿壳慈祥地说，"记住，无论遇到什么困难，只要你们的心在一起，就没有什么能阻挡你们。"</p><p>"我会在这里等你们回来，听你们讲述你们的故事。"</p><p>那天晚上，大家都没有说话，但每个人的心里都充满了力量。</p><p>阿壳的故事告诉他们，他们即将经历的，不只是一次寻找珊瑚的旅程，更是一次考验友谊、证明自己的冒险。</p><p>而无论前方有多少困难，他们都会一起面对。</p><p>因为他们是朋友。</p><p>最好最好的朋友。</p>
+            
+            <div class="navigation">
+                <div>
+                    <a href="chapter-6.html" class="nav-btn">⬅️ 上一章</a>
+                </div>
+                <div class="nav-center">
+                    <a href="index.html" class="nav-btn">📚 返回目录</a>
+                </div>
+                <div>
+                    <a href="chapter-8.html" class="nav-btn">下一章 ➡️</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+        
+        // PWA 安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // 显示安装提示（可选）
+            console.log('PWA 可以安装');
+        });
+    </script>
+
+</body>
+</html>

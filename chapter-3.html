@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第三章 阿贝的承诺 - 点点的奇妙之旅</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Serif SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+            background: linear-gradient(135deg, #FFF5E8 0%, #FFE8D6 100%);
+            min-height: 100vh;
+            padding: 0;
+            color: #3A3A3A;
+            overflow-x: hidden;
+        }
+
+        /* 弥散渐变背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 183, 77, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 138, 101, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 40% 90%, rgba(255, 224, 178, 0.1) 0%, transparent 50%);
+            animation: drift 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-5%, -5%); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 头部导航 */
+        .header-nav {
+            margin-bottom: 32px;
+        }
+
+        .back-to-index {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(58, 58, 58, 0.7);
+            backdrop-filter: blur(12px);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .back-to-index:hover {
+            background: rgba(58, 58, 58, 0.85);
+            transform: translateX(-4px);
+        }
+
+        /* 章节内容卡片 */
+        .chapter-card {
+            background: rgba(58, 58, 58, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px;
+            margin-bottom: 32px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 183, 77, 0.5), 
+                transparent);
+        }
+
+        .chapter-header {
+            margin-bottom: 32px;
+        }
+
+        .chapter-number {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #FFB74D 0%, #FF8A65 100%);
+            border-radius: 12px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            color: white;
+        }
+
+        .chapter-title {
+            font-size: 2em;
+            color: #FFB74D;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        /* 音频播放器 - 优化版 */
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 32px;
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFB74D 0%, #FF8A65 100%);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(255, 138, 101, 0.4);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 28px rgba(255, 138, 101, 0.6);
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .play-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .play-btn.playing svg:first-child {
+            display: none;
+        }
+
+        .play-btn:not(.playing) svg:last-child {
+            display: none;
+        }
+
+        .audio-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .audio-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            touch-action: none;
+        }
+
+        .audio-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #FFB74D 0%, #FF8A65 100%);
+            width: 0%;
+            transition: width 0.1s linear;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .audio-progress-bar::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .audio-progress:hover .audio-progress-bar::after,
+        .audio-progress:active .audio-progress-bar::after {
+            opacity: 1;
+        }
+
+        .audio-time {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* 正文内容 */
+        .chapter-content {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.1em;
+        }
+
+        .chapter-content p {
+            margin-bottom: 24px;
+            text-indent: 2em;
+        }
+
+        /* 导航按钮 */
+        .chapter-nav {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 16px;
+            align-items: center;
+            margin-top: 48px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95em;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 183, 77, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .nav-btn-prev {
+            justify-self: start;
+        }
+
+        .nav-btn-next {
+            justify-self: end;
+        }
+
+        .nav-btn-home {
+            justify-self: center;
+        }
+
+        /* 响应式设计 - 优化移动端 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            .chapter-card {
+                padding: 24px 20px;
+                border-radius: 24px;
+            }
+
+            .chapter-title {
+                font-size: 1.5em;
+            }
+
+            .chapter-content {
+                font-size: 1em;
+                line-height: 1.9;
+            }
+
+            .audio-player {
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .play-btn {
+                width: 52px;
+                height: 52px;
+            }
+
+            .play-btn svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .audio-progress {
+                height: 10px;
+            }
+
+            .audio-progress-bar::after {
+                width: 18px;
+                height: 18px;
+                right: -8px;
+            }
+
+            .audio-time {
+                font-size: 0.85em;
+            }
+
+            .chapter-nav {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-btn-prev,
+            .nav-btn-next,
+            .nav-btn-home {
+                justify-self: stretch;
+            }
+        }
+
+        /* 加载动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-nav">
+            <a href="index.html" class="back-to-index">
+                ← 返回目录
+            </a>
+        </div>
+
+        <div class="chapter-card">
+            <div class="chapter-header">
+                <span class="chapter-number">第三章</span>
+                <h1 class="chapter-title">阿贝的承诺</h1>
+            </div>
+
+            <!-- 音频播放器 -->
+            <div class="audio-player">
+                <button class="play-btn" id="playBtn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+                    </svg>
+                </button>
+                
+                <div class="audio-info">
+                    <div class="audio-progress" id="progressBar">
+                        <div class="audio-progress-bar" id="progressFill"></div>
+                    </div>
+                    <div class="audio-time">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">4:24</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 正文内容 -->
+            <div class="chapter-content">
+                <p>点点、泡泡和珍珠已经成为了最好的朋友。他们每天都在一起玩耍、探险、分享快乐。</p><p>这天，他们正在一片珊瑚礁附近玩耍。突然，海水变得不太平静。远处传来一阵阵沉闷的响声。</p><p>"是什么声音？"点点担心地问。</p><p>珍珠皱起眉头，仔细感知着海流的变化。"不好！是大浪要来了！"</p><p>果然，远处的海面开始翻滚，一个巨大的浪涛正朝他们涌来！</p><p>"快跑！"泡泡喊道。</p><p>但这时，点点发现附近还有几只小鱼苗！他们太小了，根本游不快！</p><p>"我们不能丢下他们！"点点着急地说。</p><p>就在这危急时刻，一个红色的身影挡在了他们前面。</p><p>是一只大螃蟹！他有着坚硬的红色外壳和一对巨大的钳子。</p><p>"别怕！"螃蟹大声说，"我来保护你们！"</p><p>只见他找到一块巨大的石头，用力举了起来！随着大浪袭来，螃蟹顶着石头，为大家挡住了最凶猛的冲击！</p><p>哗啦——！巨浪打在石头上，溅起无数水花！螃蟹的身体在颤抖，但他咬着牙，坚持着！</p><p>"快！趁现在！"螃蟹喊道。</p><p>泡泡和珍珠赶紧带着小鱼苗们躲到了安全的珊瑚缝隙里。点点也想跟去，但他回头看了看还在坚持的螃蟹。</p><p>"你也快来啊！"点点喊道。</p><p>"马上！"螃蟹说。但浪太大了，石头开始摇晃！</p><p>点点咬咬牙，游了回去。他身体虽小，但也用力顶住石头的一角。</p><p>"你在干什么？太危险了！"螃蟹惊讶地说。</p><p>"朋友要互相帮助！"点点用尽全力喊道。</p><p>螃蟹愣了一下，然后笑了："好样的！那我们一起坚持！"</p><p>在他们的共同努力下，终于撑过了最猛烈的浪潮。当海水恢复平静，螃蟹才放下石头，累得坐在地上大口喘气。</p><p>"谢谢你救了我们！"大家围过来说。</p><p>"不用谢，"螃蟹摆摆钳子，"保护大家是我应该做的。"</p><p>"你叫什么名字？"泡泡问。</p><p>"我叫阿贝。"螃蟹说，"我住在附近的岩石下。"</p><p>"阿贝真勇敢！"小鱼苗们崇拜地说。</p><p>阿贝有点不好意思地挠挠头："其实……我也会害怕。刚才浪来的时候，我的钳子都在发抖。"</p><p>"但你还是保护了大家。"珍珠温柔地说，"这才是真正的勇敢。"</p><p>"是啊，"点点点点头，"勇敢不是不害怕，而是即使害怕也去做对的事情。"</p><p>阿贝看着这群新认识的朋友，心里暖暖的。</p><p>"其实我一直一个人住，"阿贝说，"我力气大，外壳硬，但是……我不太会说话，交不到朋友。"</p><p>"那现在呢？"泡泡笑着说，"我们都是你的朋友啊！"</p><p>"真的？"阿贝的眼睛亮了起来。</p><p>"当然！"大家异口同声地说。</p><p>从那天起，阿贝加入了这个小团队。虽然他动作笨拙，说话直接，但大家都很喜欢他。</p><p>因为他们知道，有阿贝在，就有了最可靠的保护。不是因为他的力气大、壳硬，而是因为他有一颗愿意为朋友挺身而出的心。</p><p>那天晚上，阿贝在自己的岩石下躺着，回想着白天的事。</p><p>"我也有朋友了……"他喃喃自语，钳子下意识地握紧又松开。</p><p>从小到大，大家都怕他的钳子，躲着他。但现在，有一群朋友，他们不怕他，反而信任他、依靠他。</p><p>阿贝在心里默默发誓：我一定会保护好大家！这是我的承诺！</p><p>而这个承诺，他会用一生来守护。</p>
+            </div>
+
+            <!-- 章节导航 -->
+            <div class="chapter-nav">
+                <a href="chapter-2.html" class="nav-btn nav-btn-prev">← 上一章</a>
+                
+                <a href="index.html" class="nav-btn nav-btn-home">📚 目录</a>
+                
+                <a href="chapter-4.html" class="nav-btn nav-btn-next">下一章 →</a>
+            </div>
+        </div>
+    </div>
+
+    <audio id="chapterAudio" preload="metadata">
+        <source src="chapter3-audio-clean.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('chapterAudio');
+        const playBtn = document.getElementById('playBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+
+        // 格式化时间（统一为 mm:ss 格式）
+        function formatTime(seconds) {
+            if (isNaN(seconds) || seconds === 0) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return mins + ':' + (secs < 10 ? '0' + secs : secs);
+        }
+
+        // 加载元数据后更新时长显示
+        audio.addEventListener('loadedmetadata', () => {
+            durationEl.textContent = formatTime(audio.duration);
+        });
+
+        // 播放/暂停
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.classList.add('playing');
+            } else {
+                audio.pause();
+                playBtn.classList.remove('playing');
+            }
+        });
+
+        // 更新进度条
+        audio.addEventListener('timeupdate', () => {
+            const progress = (audio.currentTime / audio.duration) * 100;
+            progressFill.style.width = progress + '%';
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+        });
+
+        // 点击进度条跳转（支持触摸）
+        function seekAudio(e) {
+            const rect = progressBar.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const percent = (clientX - rect.left) / rect.width;
+            audio.currentTime = Math.max(0, Math.min(1, percent)) * audio.duration;
+        }
+
+        progressBar.addEventListener('click', seekAudio);
+        progressBar.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            seekAudio(e);
+        });
+
+        // 音频结束
+        audio.addEventListener('ended', () => {
+            playBtn.classList.remove('playing');
+            progressFill.style.width = '0%';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "version": 2,
+  "public": true,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/service-worker.js",
+      "headers": [
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).mp3",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/chapter-1", "destination": "/chapter-1.html" },
+    { "source": "/chapter-2", "destination": "/chapter-2.html" },
+    { "source": "/chapter-3", "destination": "/chapter-3.html" },
+    { "source": "/chapter-4", "destination": "/chapter-4.html" },
+    { "source": "/chapter-5", "destination": "/chapter-5.html" },
+    { "source": "/chapter-6", "destination": "/chapter-6.html" },
+    { "source": "/chapter-7", "destination": "/chapter-7.html" },
+    { "source": "/chapter-8", "destination": "/chapter-8.html" },
+    { "source": "/chapter-9", "destination": "/chapter-9.html" },
+    { "source": "/chapter-10", "destination": "/chapter-10.html" },
+    { "source": "/chapter-11", "destination": "/chapter-11.html" },
+    { "source": "/chapter-12", "destination": "/chapter-12.html" }
+  ]
+}

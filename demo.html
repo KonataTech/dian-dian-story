@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>点点的奇妙之旅 - 童话故事</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg: #FFF8F0;
+            --color-surface: #FFFFFF;
+            --color-primary: #2C3E50;
+            --color-secondary: #7F8C8D;
+            --color-accent: #3498DB;
+            --color-warm: #E67E22;
+            --spacing: 8px;
+            --radius: 16px;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        body {
+            font-family: 'Noto Serif SC', serif;
+            background: linear-gradient(135deg, #FFF8F0 0%, #FFE4E1 100%);
+            color: var(--color-primary);
+            line-height: 1.8;
+            min-height: 100vh;
+            padding: calc(var(--spacing) * 3) calc(var(--spacing) * 2);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* 封面 */
+        .book-cover {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            border-radius: var(--radius);
+            padding: calc(var(--spacing) * 8) calc(var(--spacing) * 4);
+            text-align: center;
+            box-shadow: var(--shadow-hover);
+            margin-bottom: calc(var(--spacing) * 6);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-cover::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-20px, -20px) rotate(5deg); }
+        }
+
+        .book-cover h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: calc(var(--spacing) * 2);
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .book-cover .subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* 章节 */
+        .chapter {
+            background: var(--color-surface);
+            border-radius: var(--radius);
+            padding: calc(var(--spacing) * 6);
+            box-shadow: var(--shadow);
+            margin-bottom: calc(var(--spacing) * 4);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chapter h2 {
+            font-size: 32px;
+            margin-bottom: calc(var(--spacing) * 4);
+            color: var(--color-accent);
+            text-align: center;
+            position: relative;
+            padding-bottom: calc(var(--spacing) * 2);
+        }
+
+        .chapter h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--color-warm);
+            border-radius: 2px;
+        }
+
+        .chapter-subtitle {
+            text-align: center;
+            color: var(--color-secondary);
+            font-style: italic;
+            margin-bottom: calc(var(--spacing) * 4);
+            font-size: 16px;
+        }
+
+        .chapter p {
+            font-size: 18px;
+            margin-bottom: calc(var(--spacing) * 3);
+            text-indent: 2em;
+            line-height: 2;
+        }
+
+        /* 音频播放器（待实现）*/
+        .audio-player {
+            background: linear-gradient(135deg, #667EEA 0%, #764BA2 100%);
+            border-radius: 12px;
+            padding: calc(var(--spacing) * 3);
+            margin-bottom: calc(var(--spacing) * 4);
+            color: white;
+            text-align: center;
+        }
+
+        .audio-player.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .play-button {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: white;
+            color: #667EEA;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .play-button:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+        }
+
+        .play-button:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .audio-note {
+            margin-top: calc(var(--spacing) * 2);
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* 响应式 */
+        @media (max-width: 640px) {
+            body {
+                padding: calc(var(--spacing) * 2) calc(var(--spacing));
+            }
+
+            .book-cover h1 {
+                font-size: 32px;
+            }
+
+            .chapter {
+                padding: calc(var(--spacing) * 3);
+            }
+
+            .chapter h2 {
+                font-size: 24px;
+            }
+
+            .chapter p {
+                font-size: 16px;
+            }
+        }
+    </style>
+
+    <!-- PWA Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="点点之旅">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#4a90e2">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+
+</head>
+<body>
+    <div class="container">
+        <!-- 封面 -->
+        <div class="book-cover">
+            <h1>点点的奇妙之旅</h1>
+            <p class="subtitle">一个关于友谊与勇气的温暖童话</p>
+        </div>
+
+        <!-- 第一章 -->
+        <div class="chapter">
+            <h2>第一章 遇见泡泡</h2>
+            <p class="chapter-subtitle">点点第一次离开沙地，和泡泡成为朋友</p>
+
+            <!-- 音频播放器（TTS待修复）-->
+            <div class="audio-player disabled">
+                <button class="play-button" disabled>▶️</button>
+                <p class="audio-note">🎧 语音朗读功能开发中...</p>
+            </div>
+
+            <p>在深蓝色的大海里，住着一只可爱的小花园鳗，大家都叫他点点。</p>
+
+            <p>点点身上有淡淡的斑点花纹，就像夜空中的星星一样。他最喜欢把小脑袋从沙子里探出来，静静地看着海浪轻轻摇摆，听着大海温柔的歌声。</p>
+
+            <p>每天早晨，当第一缕阳光穿透海面，洒在海底的时候，点点就会从沙子里探出头来。他会看着五颜六色的鱼儿游来游去，看着珊瑚随着水流轻轻摇摆，看着整个海底世界慢慢苏醒。</p>
+
+            <p>但是，点点总是一个人。</p>
+
+            <p>虽然他看过很多鱼儿，但从来没有真正认识过谁。每当有鱼儿游过，点点都会害羞地缩回沙子里。他想和别人打招呼，想认识新朋友，但总是没有勇气。</p>
+
+            <p>"也许，我永远都只能一个人待在这里了。"点点常常这样想。</p>
+
+            <p>这天早上，点点又像往常一样探出头来。阳光很温暖，海水很清澈，一切都那么美好。</p>
+
+            <p>突然，一道橙白相间的身影从他眼前闪过！</p>
+
+            <p>"哇！"点点吓了一跳，差点缩回沙子里。</p>
+
+            <p>那道身影又游了回来，在点点面前停了下来。是一条活泼可爱的小丑鱼！他有着橙白相间的身体，像一个小太阳一样明亮。</p>
+
+            <p>"嗨！你好啊！"小丑鱼笑眯眯地说，"我叫泡泡！你叫什么名字？"</p>
+
+            <p>点点愣住了。这是第一次有人主动跟他打招呼！他紧张得不知道该说什么。</p>
+
+            <p>"我……我叫点点。"他小声地说。</p>
+
+            <p>"点点！好可爱的名字！"泡泡兴奋地在水里转了个圈，"你为什么总是待在沙子里呀？外面的世界可有趣了！"</p>
+
+            <p>"我……我有点害怕。"点点诚实地说。</p>
+
+            <p>泡泡歪着头想了想，然后笑着说："没关系！我可以陪你一起探索！有朋友在身边，就不会害怕了！"</p>
+
+            <p>点点的心里涌起一股暖流。朋友？他从来没有过朋友。</p>
+
+            <p>"真的吗？"点点小心翼翼地问。</p>
+
+            <p>"当然啦！"泡泡拍着胸鳍保证，"从现在起，我们就是好朋友了！"</p>
+
+            <p>在泡泡的鼓励下，点点慢慢地从沙子里游了出来。这是他第一次完全离开沙地！海水在身边流动，阳光在头顶闪烁，一切都感觉那么新鲜！</p>
+
+            <p>"看！那边有漂亮的珊瑚！"泡泡兴奋地指着远处。</p>
+
+            <p>"那边有一群小银鱼在跳舞！"</p>
+
+            <p>"哇！那是海星！她在向我们招手呢！"</p>
+
+            <p>泡泡带着点点游遍了附近的海域。点点从来不知道，原来离自己的沙地这么近的地方，有这么多美丽的景色！</p>
+
+            <p>他们一起追逐透明的水母，一起躲在珊瑚后面玩捉迷藏，一起数天上的阳光有多少道。</p>
+
+            <p>傍晚时分，点点和泡泡并肩坐在一块珊瑚礁上，看着太阳慢慢沉入海平面。</p>
+
+            <p>"谢谢你，泡泡。"点点轻声说，"今天是我最快乐的一天。"</p>
+
+            <p>"傻瓜！"泡泡笑着说，"我们才刚刚开始呢！以后我们还要一起看更多的风景，认识更多的朋友！"</p>
+
+            <p>点点看着泡泡闪闪发光的眼睛，心里充满了期待。</p>
+
+            <p>是啊，这只是开始。</p>
+
+            <p>从今天起，他不再是一个人了。</p>
+
+            <p>他有朋友了。</p>
+
+            <p>当夜幕降临，点点回到自己的沙地。但这一次，他不再感到孤单。因为他知道，明天泡泡还会来找他，他们还会一起玩耍，一起探险。</p>
+
+            <p>"晚安，泡泡。"点点在心里说。</p>
+
+            <p>"晚安，我的朋友。"</p>
+
+            <p>那天晚上，点点做了一个很美很美的梦。梦里，他和泡泡一起游遍了整个大海，认识了好多好多朋友。</p>
+
+            <p>而这个梦，即将在未来的日子里，一点一点变成现实。</p>
+        </div>
+
+        <div style="text-align: center; color: var(--color-secondary); padding: calc(var(--spacing) * 4) 0;">
+            <p>未完待续...</p>
+            <p style="margin-top: calc(var(--spacing) * 2); font-size: 14px;">更多章节开发中 📚</p>
+        </div>
+    </div>
+
+    <!-- PWA Support -->
+    <script src="/pwa-init.js"></script>
+    
+    <!-- 在线状态指示器 -->
+    <div id="online-status" style="
+        position: fixed;
+        top: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        color: white;
+        z-index: 9998;
+        background: #4caf50;
+    ">🌐 在线</div>
+    
+    <script>
+    // 更新在线状态
+    function updateOnlineStatus() {
+        const status = document.getElementById('online-status');
+        if (navigator.onLine) {
+            status.textContent = '🌐 在线';
+            status.style.background = '#4caf50';
+        } else {
+            status.textContent = '📵 离线';
+            status.style.background = '#ff9800';
+        }
+    }
+    window.addEventListener('online', updateOnlineStatus);
+    window.addEventListener('offline', updateOnlineStatus);
+    updateOnlineStatus();
+    </script>
+
+</body>
+</html>

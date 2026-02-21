@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第八章 糖糖的礼物 - 点点的奇妙之旅</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif CN", serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+        }
+
+        
+        .chapter {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .chapter h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .chapter p {
+            line-height: 2;
+            font-size: 1.1em;
+            text-indent: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .navigation {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .nav-center {
+            text-align: center;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .chapter {
+                padding: 25px;
+            }
+            
+            .chapter h2 {
+                font-size: 1.5em;
+            }
+            
+            .chapter p {
+                font-size: 1em;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="点点冒险">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.svg">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>点点的奇妙之旅</h1>
+            <p>一个关于友谊与勇气的温暖童话</p>
+        </div>
+        
+        <div class="chapter">
+            <h2>第八章 糖糖的礼物</h2>
+            
+            <div class="audio-player">
+                <button class="audio-btn" id="playBtn">
+                    <svg class="icon play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <svg class="icon pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: none;">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    <span class="audio-text">播放朗读</span>
+                </button>
+                <div class="audio-info">
+                    <span class="audio-duration">时长: 4分16秒</span>
+                </div>
+            </div>
+            
+            <audio id="chapterAudio" style="display: none;">
+                <source src="audio-placeholder.mp3" type="audio/mpeg">
+            </audio>
+            
+            <style>
+                .audio-player {
+                    margin: 25px 0;
+                    padding: 20px;
+                    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 15px;
+                }
+                
+                .audio-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 12px 24px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 1.1em;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    font-family: inherit;
+                }
+                
+                .audio-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+                }
+                
+                .icon {
+                    width: 20px;
+                    height: 20px;
+                    stroke-width: 2;
+                }
+                
+                .audio-info {
+                    color: #667eea;
+                    font-size: 0.95em;
+                }
+                
+                .audio-btn.playing .play-icon {
+                    display: none;
+                }
+                
+                .audio-btn.playing .pause-icon {
+                    display: block;
+                }
+                
+                @media (max-width: 768px) {
+                    .audio-player {
+                        flex-direction: column;
+                        text-align: center;
+                    }
+                    
+                    .audio-btn {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+            </style>
+            
+            <script>
+                const audio = document.getElementById('chapterAudio');
+                const playBtn = document.getElementById('playBtn');
+                const playIcon = playBtn.querySelector('.play-icon');
+                const pauseIcon = playBtn.querySelector('.pause-icon');
+                const audioText = playBtn.querySelector('.audio-text');
+                
+                playBtn.addEventListener('click', () => {
+                    if (audio.paused) {
+                        audio.play();
+                        playBtn.classList.add('playing');
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                        audioText.textContent = '暂停';
+                    } else {
+                        audio.pause();
+                        playBtn.classList.remove('playing');
+                        playIcon.style.display = 'block';
+                        pauseIcon.style.display = 'none';
+                        audioText.textContent = '播放朗读';
+                    }
+                });
+                
+                audio.addEventListener('ended', () => {
+                    playBtn.classList.remove('playing');
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    audioText.textContent = '播放朗读';
+                });
+            </script>
+
+            <p>出发的那天早上，阳光特别明亮。七个朋友整理好行装，准备启程。</p><p>"等等！等等！"一个慌张的声音传来。</p><p>大家回头一看，一只黄色的小海马慌慌张张地游过来。她的尾巴卷卷的，样子可爱极了。</p><p>"呼……呼……"小海马上气不接下气，"你们……你们要去冒险对不对？"</p><p>"是的，"泡泡说，"你是……？"</p><p>"我叫糖糖！"小海马说，"我听说你们要去找彩虹珊瑚，我也想去！可以吗？"</p><p>"当然可以！"大家都很欢迎。</p><p>"太好了！"糖糖高兴地转了个圈，"对了，我给大家准备了礼物！"</p><p>"礼物？"</p><p>"对！"糖糖从她的小包里拿出一些东西，"这是我连夜准备的！"</p><p>她先拿出一个小贝壳项链，给了泡泡："这是给你的，泡泡。因为你像阳光一样温暖大家。这个贝壳里有海水的声音，会提醒你，家永远在这里等你回来。"</p><p>泡泡感动地戴上项链。</p><p>糖糖又拿出一颗粉色的小石头，给了珍珠："珍珠姐姐，这是我找到的最漂亮的石头，和你一样美丽温柔。"</p><p>接着，她给了阿贝一条用海藻编的手环："阿贝，你力气大，但心很软。这个手环会保护你，让你不受伤。"</p><p>她给莉莉一朵干海草花："莉莉，你的舞蹈像花一样美，这朵花会永远不凋谢，就像你的美永远留在我们心里。"</p><p>她给小墨一盒彩色的小石子："小墨，你可以用这些石子代替墨汁作画。这样你就不会把自己弄得脏兮兮的了。"</p><p>她给闪闪一个小铃铛："闪闪，你游得太快了，有时候我们找不到你。戴上这个铃铛，我们就能听到你在哪里了。"</p><p>最后，她拿出一条围巾，递给点点："点点，这是用最柔软的海草编的。当你害怕的时候，就戴上它，想象我们都在你身边。"</p><p>点点接过围巾，眼眶湿润了："糖糖……谢谢你……"</p><p>"不用谢！"糖糖笑着说，"朋友之间就要互相照顾嘛！"</p><p>"可是……"珍珠注意到，"糖糖，你自己没有准备礼物吗？"</p><p>"啊？"糖糖摸摸头，"我忙着给大家准备，忘记给自己准备了！"</p><p>大家都笑了。这就是糖糖，总是先想到别人，才想到自己。</p><p>"没关系，"阿贝说，"我们一起帮你找！在路上，我们会找到一个特别的礼物送给你！"</p><p>"真的吗？"糖糖高兴得跳起来。</p><p>"当然！"大家一起说。</p><p>就这样，八个朋友正式出发了。</p><p>他们游过熟悉的珊瑚礁，告别了温暖的家。前方是未知的旅程，但没有人害怕。</p><p>因为他们知道，只要八个人在一起，就什么都不怕。</p><p>泡泡戴着贝壳项链游在最前面，时不时回头确认大家都跟上了。</p><p>珍珠把粉色石头藏在心口，感受着糖糖的温暖。</p><p>阿贝戴着海藻手环，觉得自己变得更强壮了。</p><p>莉莉把海草花别在头上，像一位优雅的舞者。</p><p>小墨把彩色石子小心收好，已经开始构思要画什么了。</p><p>闪闪的铃铛叮叮当当，让大家都能听到她在哪里。</p><p>点点围着柔软的围巾，感觉就像被朋友们拥抱着。</p><p>而糖糖，虽然没有礼物，但她拥有最珍贵的东西——七个愿意和她一起冒险的朋友。</p><p>阳光洒在海面上，波光粼粼。</p><p>八个小小的身影，向着未知的远方游去。</p><p>他们的冒险，正式开始了。</p>
+            
+            <div class="navigation">
+                <div>
+                    <a href="chapter-7.html" class="nav-btn">⬅️ 上一章</a>
+                </div>
+                <div class="nav-center">
+                    <a href="index.html" class="nav-btn">📚 返回目录</a>
+                </div>
+                <div>
+                    <a href="chapter-9.html" class="nav-btn">下一章 ➡️</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+        
+        // PWA 安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // 显示安装提示（可选）
+            console.log('PWA 可以安装');
+        });
+    </script>
+
+</body>
+</html>

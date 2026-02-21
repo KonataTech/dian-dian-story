@@ -1,0 +1,21 @@
+{
+  "name": "点点的海底冒险",
+  "short_name": "点点冒险",
+  "description": "一个关于小海豚点点在珊瑚海的奇幻冒险故事",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#667eea",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["books", "education", "kids"],
+  "lang": "zh-CN",
+  "dir": "ltr"
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第六章 闪闪的消息 - 点点的奇妙之旅</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif CN", serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+        }
+
+        
+        .chapter {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .chapter h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .chapter p {
+            line-height: 2;
+            font-size: 1.1em;
+            text-indent: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .navigation {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .nav-center {
+            text-align: center;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .chapter {
+                padding: 25px;
+            }
+            
+            .chapter h2 {
+                font-size: 1.5em;
+            }
+            
+            .chapter p {
+                font-size: 1em;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="点点冒险">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.svg">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>点点的奇妙之旅</h1>
+            <p>一个关于友谊与勇气的温暖童话</p>
+        </div>
+        
+        <div class="chapter">
+            <h2>第六章 闪闪的消息</h2>
+            
+            <div class="audio-player">
+                <button class="audio-btn" id="playBtn">
+                    <svg class="icon play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <svg class="icon pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: none;">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    <span class="audio-text">播放朗读</span>
+                </button>
+                <div class="audio-info">
+                    <span class="audio-duration">时长: 4分38秒</span>
+                </div>
+            </div>
+            
+            <audio id="chapterAudio" style="display: none;">
+                <source src="audio-placeholder.mp3" type="audio/mpeg">
+            </audio>
+            
+            <style>
+                .audio-player {
+                    margin: 25px 0;
+                    padding: 20px;
+                    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 15px;
+                }
+                
+                .audio-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 12px 24px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 1.1em;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    font-family: inherit;
+                }
+                
+                .audio-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+                }
+                
+                .icon {
+                    width: 20px;
+                    height: 20px;
+                    stroke-width: 2;
+                }
+                
+                .audio-info {
+                    color: #667eea;
+                    font-size: 0.95em;
+                }
+                
+                .audio-btn.playing .play-icon {
+                    display: none;
+                }
+                
+                .audio-btn.playing .pause-icon {
+                    display: block;
+                }
+                
+                @media (max-width: 768px) {
+                    .audio-player {
+                        flex-direction: column;
+                        text-align: center;
+                    }
+                    
+                    .audio-btn {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+            </style>
+            
+            <script>
+                const audio = document.getElementById('chapterAudio');
+                const playBtn = document.getElementById('playBtn');
+                const playIcon = playBtn.querySelector('.play-icon');
+                const pauseIcon = playBtn.querySelector('.pause-icon');
+                const audioText = playBtn.querySelector('.audio-text');
+                
+                playBtn.addEventListener('click', () => {
+                    if (audio.paused) {
+                        audio.play();
+                        playBtn.classList.add('playing');
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                        audioText.textContent = '暂停';
+                    } else {
+                        audio.pause();
+                        playBtn.classList.remove('playing');
+                        playIcon.style.display = 'block';
+                        pauseIcon.style.display = 'none';
+                        audioText.textContent = '播放朗读';
+                    }
+                });
+                
+                audio.addEventListener('ended', () => {
+                    playBtn.classList.remove('playing');
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    audioText.textContent = '播放朗读';
+                });
+            </script>
+
+            <p>六个好朋友现在每天都在一起。他们探索海底，分享故事，生活充满了欢乐。</p><p>这天早上，大家正在珊瑚礁附近晒太阳。突然，一道银光闪过！</p><p>"咻——"一条小银鱼飞快地游了过来，又飞快地游走了。</p><p>"刚才那是什么？"阿贝揉揉眼睛。</p><p>"咻——"那道银光又回来了，这次停在了大家面前。</p><p>是一条小银鱼！她的鳞片在阳光下闪闪发光，游动的速度快得惊人。</p><p>"嗨嗨嗨！"小银鱼快速地说，"你们好呀我叫闪闪我刚从远方回来听说这里有个很棒的朋友团队是你们吗？"</p><p>大家愣了一下，因为她说话实在太快了！</p><p>"呃……是的？"点点不确定地说。</p><p>"太好了！"闪闪兴奋地转了好几个圈，"我可以加入你们吗？我去过很多地方见过很多事情我可以给你们讲好多好多故事！"</p><p>"当然可以！"泡泡说，他最喜欢热情的朋友了。</p><p>"太棒了！"闪闪高兴得跳起来，"对了对了，我刚才在东边的海域听到一个传说——"</p><p>"慢一点，慢一点，"阿贝说，"我们跟不上你的速度……"</p><p>闪闪停下来，深吸一口气："好吧，我说慢一点。我听说，在很远很远的地方，有一片神奇的彩虹珊瑚！"</p><p>"彩虹珊瑚？"大家都好奇地问。</p><p>"对！"闪闪点点头，"据说那片珊瑚有七种颜色，在阳光下会发出彩虹般的光芒！而且，传说中，如果真正的朋友一起去看彩虹珊瑚，他们的友谊就会永远永远不会改变！"</p><p>"哇……"点点的眼睛亮了起来。</p><p>"可是，"闪闪继续说，"要找到彩虹珊瑚不容易。要穿过深深的海沟，要走过迷幻的海草森林，还要……"</p><p>"还要什么？"小墨紧张地问。</p><p>"还要……我也不知道！"闪闪吐吐舌头，"因为没有人真正找到过！"</p><p>"那为什么说它存在呢？"珍珠问。</p><p>"因为，"闪闪认真地说，"很多年前，有一群朋友说他们找到过。他们说，彩虹珊瑚就是友谊的象征。只要朋友们的心连在一起，就一定能找到它。"</p><p>大家沉默了一会儿。</p><p>"我想去，"点点突然说，"我想和你们一起去找彩虹珊瑚。"</p><p>"我也想！"泡泡举手。</p><p>"算我一个！"阿贝说。</p><p>"我也去。"莉莉和小墨异口同声。</p><p>"当然少不了我，"珍珠微笑。</p><p>"那就这么定了！"闪闪兴奋地说，"我们七个，一起去寻找彩虹珊瑚！"</p><p>接下来的几天，大家开始准备。</p><p>珍珠教大家怎么感知海流，避免迷路。阿贝准备了一些大石头，可以在需要的时候作为路标。莉莉教大家如何辨认方向。小墨画了一张地图。泡泡和点点收集了一些食物。</p><p>闪闪则到处打听消息，了解去彩虹珊瑚的路线。</p><p>"我听说，"有一天闪闪说，"彩虹珊瑚在东方。我们要先往东游，会遇到一个很深的海沟。"</p><p>"海沟？"点点有点害怕。</p><p>"别担心，"泡泡拍拍点点，"我们在一起，什么都不怕！"</p><p>"对！"阿贝举起钳子，"有我在，保证大家安全！"</p><p>看着朋友们，点点的心里充满了勇气。</p><p>是啊，只要大家在一起，还有什么好怕的呢？</p><p>"那我们什么时候出发？"小墨问。</p><p>"就明天！"闪闪说，"趁着天气好！"</p><p>"好！"大家一起喊道。</p><p>那天晚上，点点躺在沙地里，望着星空。</p><p>明天，他们就要开始一场真正的冒险了。会遇到什么？会不会很危险？彩虹珊瑚真的存在吗？</p><p>点点不知道。</p><p>但他知道，无论前方有什么，他都不会害怕。</p><p>因为他有最好的朋友们。</p><p>而且，他们的冒险，才刚刚开始。</p>
+            
+            <div class="navigation">
+                <div>
+                    <a href="chapter-5.html" class="nav-btn">⬅️ 上一章</a>
+                </div>
+                <div class="nav-center">
+                    <a href="index.html" class="nav-btn">📚 返回目录</a>
+                </div>
+                <div>
+                    <a href="chapter-7.html" class="nav-btn">下一章 ➡️</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+        
+        // PWA 安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // 显示安装提示（可选）
+            console.log('PWA 可以安装');
+        });
+    </script>
+
+</body>
+</html>

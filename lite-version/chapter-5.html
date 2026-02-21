@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第五章 小墨的画作 - 点点的奇妙之旅</title>
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Noto Serif SC", "Source Han Serif CN", serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+        }
+
+        
+        .chapter {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        .chapter h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        .chapter p {
+            line-height: 2;
+            font-size: 1.1em;
+            text-indent: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .navigation {
+            margin-top: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+        
+        .nav-center {
+            text-align: center;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .chapter {
+                padding: 25px;
+            }
+            
+            .chapter h2 {
+                font-size: 1.5em;
+            }
+            
+            .chapter p {
+                font-size: 1em;
+            }
+            
+            .navigation {
+                flex-direction: column;
+            }
+            
+            .nav-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="点点冒险">
+    <meta name="theme-color" content="#667eea">
+    
+    <!-- PWA Icons -->
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon.svg">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>点点的奇妙之旅</h1>
+            <p>一个关于友谊与勇气的温暖童话</p>
+        </div>
+        
+        <div class="chapter">
+            <h2>第五章 小墨的画作</h2>
+            
+            <div class="audio-player">
+                <button class="audio-btn" id="playBtn">
+                    <svg class="icon play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                    </svg>
+                    <svg class="icon pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" style="display: none;">
+                        <rect x="6" y="4" width="4" height="16"></rect>
+                        <rect x="14" y="4" width="4" height="16"></rect>
+                    </svg>
+                    <span class="audio-text">播放朗读</span>
+                </button>
+                <div class="audio-info">
+                    <span class="audio-duration">时长: 4分47秒</span>
+                </div>
+            </div>
+            
+            <audio id="chapterAudio" style="display: none;">
+                <source src="audio-placeholder.mp3" type="audio/mpeg">
+            </audio>
+            
+            <style>
+                .audio-player {
+                    margin: 25px 0;
+                    padding: 20px;
+                    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+                    border-radius: 12px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 15px;
+                }
+                
+                .audio-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    padding: 12px 24px;
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                    color: white;
+                    border: none;
+                    border-radius: 8px;
+                    font-size: 1.1em;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    font-family: inherit;
+                }
+                
+                .audio-btn:hover {
+                    transform: translateY(-2px);
+                    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+                }
+                
+                .icon {
+                    width: 20px;
+                    height: 20px;
+                    stroke-width: 2;
+                }
+                
+                .audio-info {
+                    color: #667eea;
+                    font-size: 0.95em;
+                }
+                
+                .audio-btn.playing .play-icon {
+                    display: none;
+                }
+                
+                .audio-btn.playing .pause-icon {
+                    display: block;
+                }
+                
+                @media (max-width: 768px) {
+                    .audio-player {
+                        flex-direction: column;
+                        text-align: center;
+                    }
+                    
+                    .audio-btn {
+                        width: 100%;
+                        justify-content: center;
+                    }
+                }
+            </style>
+            
+            <script>
+                const audio = document.getElementById('chapterAudio');
+                const playBtn = document.getElementById('playBtn');
+                const playIcon = playBtn.querySelector('.play-icon');
+                const pauseIcon = playBtn.querySelector('.pause-icon');
+                const audioText = playBtn.querySelector('.audio-text');
+                
+                playBtn.addEventListener('click', () => {
+                    if (audio.paused) {
+                        audio.play();
+                        playBtn.classList.add('playing');
+                        playIcon.style.display = 'none';
+                        pauseIcon.style.display = 'block';
+                        audioText.textContent = '暂停';
+                    } else {
+                        audio.pause();
+                        playBtn.classList.remove('playing');
+                        playIcon.style.display = 'block';
+                        pauseIcon.style.display = 'none';
+                        audioText.textContent = '播放朗读';
+                    }
+                });
+                
+                audio.addEventListener('ended', () => {
+                    playBtn.classList.remove('playing');
+                    playIcon.style.display = 'block';
+                    pauseIcon.style.display = 'none';
+                    audioText.textContent = '播放朗读';
+                });
+            </script>
+
+            <p>小团队越来越热闹了。点点、泡泡、珍珠、阿贝和莉莉已经成为了最好的朋友。</p><p>这天，他们在珊瑚礁附近玩捉迷藏。轮到点点找的时候，他游到了一个平时很少去的地方——一个僻静的小洞穴。</p><p>洞穴里很暗，但墙壁上却有一些奇怪的图案。点点凑近一看，发现那些是用墨汁画的画！</p><p>画上有鱼儿、珊瑚、海星……每一幅都栩栩如生！</p><p>"好漂亮……"点点忍不住赞叹。</p><p>"你……你喜欢吗？"一个小小的声音从洞穴深处传来。</p><p>点点吓了一跳。一只小章鱼从岩石后面探出头来。他有着紫色的身体和八条灵活的触手，看起来很害羞。</p><p>"对不起，我不是故意闯进来的……"点点连忙道歉。</p><p>"没……没关系。"小章鱼说，"我叫小墨。这些画都是我画的。"</p><p>"你画得真好！"点点真诚地说，"我从没见过这么美的画！"</p><p>小墨的脸(如果章鱼有脸的话)似乎红了："真的吗？其实……我从来没有给别人看过。"</p><p>"为什么？"</p><p>"因为……"小墨低下头，"因为我不太会和别人说话。我总是一个人待着，画画是我唯一的朋友。"</p><p>点点心里一动。他想起了以前的自己——那个总是躲在沙子里，不敢和别人交流的自己。</p><p>"我懂，"点点说，"我以前也是这样。但是后来，我遇到了泡泡，遇到了珍珠、阿贝和莉莉。他们教会我，走出去，世界会更精彩。"</p><p>"可是我……"小墨犹豫着。</p><p>"来吧，"点点伸出尾巴，"我介绍我的朋友给你认识。他们都很好的！"</p><p>在点点的鼓励下，小墨跟着他离开了洞穴。其他朋友看到小墨，都很热情地打招呼。</p><p>起初，小墨非常紧张。他的触手紧紧缠在一起，一句话也说不出来。</p><p>但是，当莉莉温柔地说"你好"，当泡泡兴奋地说"欢迎加入"，当阿贝笨拙地伸出钳子想握手，当珍珠微笑着说"很高兴认识你"……</p><p>小墨的心慢慢放松了。</p><p>"其实……"小墨鼓起勇气说，"我想为你们每个人画一幅画。可以吗？"</p><p>"真的吗？太好了！"大家都很兴奋。</p><p>接下来几天，小墨开始认真观察每一个朋友。</p><p>他画了泡泡追逐阳光的样子，画里的泡泡就像一个小太阳，充满活力。</p><p>他画了珍珠静静躺在石头上的样子，画里的珍珠闪着温柔的光，让人感到平静。</p><p>他画了阿贝举起大石头保护大家的样子，画里的阿贝像一位勇士，充满力量。</p><p>他画了莉莉在夕阳下跳舞的样子，画里的莉莉优雅而梦幻。</p><p>最后，他画了点点。画里的点点从沙子里探出头来，眼睛里充满了对世界的好奇和期待。</p><p>"这是我刚认识你时的样子，"小墨说，"那时的你，虽然害羞，但眼睛里有光。那个光，就是希望。"</p><p>点点看着画，眼眶湿润了。</p><p>"谢谢你，小墨。"点点说，"你知道吗？你的画不只是画，它们记录了我们最美好的时刻。"</p><p>"对啊，"泡泡说，"小墨，你真有才华！"</p><p>小墨不好意思地摆摆触手："其实……我只是画出了我看到的你们。你们本来就很美好。"</p><p>"那是因为你有一双善于发现美的眼睛，"珍珠说。</p><p>从那以后，小墨不再独自躲在洞穴里了。他和大家一起玩耍、探险，用他的画记录下每一个美好的瞬间。</p><p>而他的洞穴，也变成了大家的秘密基地。墙上的画越来越多，每一幅都讲述着一个温暖的故事。</p><p>点点常常会去洞穴里看那些画。每次看到它们，他都会想起那些快乐的时光，想起和朋友们在一起的每一个瞬间。</p><p>"有些东西会消失，"小墨曾经说，"但只要画下来，就能永远留住。"</p><p>是啊，友谊也是这样。只要用心珍惜，就能永远留在心里。</p>
+            
+            <div class="navigation">
+                <div>
+                    <a href="chapter-4.html" class="nav-btn">⬅️ 上一章</a>
+                </div>
+                <div class="nav-center">
+                    <a href="index.html" class="nav-btn">📚 返回目录</a>
+                </div>
+                <div>
+                    <a href="chapter-6.html" class="nav-btn">下一章 ➡️</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PWA Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(registration => {
+                        console.log('Service Worker 注册成功:', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Service Worker 注册失败:', error);
+                    });
+            });
+        }
+        
+        // PWA 安装提示
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // 显示安装提示（可选）
+            console.log('PWA 可以安装');
+        });
+    </script>
+
+</body>
+</html>

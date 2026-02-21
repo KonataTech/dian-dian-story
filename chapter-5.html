@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第五章 小墨的画作 - 点点的奇妙之旅</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Noto Serif SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+            background: linear-gradient(135deg, #FFF5E8 0%, #FFE8D6 100%);
+            min-height: 100vh;
+            padding: 0;
+            color: #3A3A3A;
+            overflow-x: hidden;
+        }
+
+        /* 弥散渐变背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 183, 77, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 138, 101, 0.12) 0%, transparent 50%),
+                radial-gradient(circle at 40% 90%, rgba(255, 224, 178, 0.1) 0%, transparent 50%);
+            animation: drift 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-5%, -5%); }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 头部导航 */
+        .header-nav {
+            margin-bottom: 32px;
+        }
+
+        .back-to-index {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: rgba(58, 58, 58, 0.7);
+            backdrop-filter: blur(12px);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .back-to-index:hover {
+            background: rgba(58, 58, 58, 0.85);
+            transform: translateX(-4px);
+        }
+
+        /* 章节内容卡片 */
+        .chapter-card {
+            background: rgba(58, 58, 58, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px;
+            margin-bottom: 32px;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .chapter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 183, 77, 0.5), 
+                transparent);
+        }
+
+        .chapter-header {
+            margin-bottom: 32px;
+        }
+
+        .chapter-number {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #FFB74D 0%, #FF8A65 100%);
+            border-radius: 12px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+            color: white;
+        }
+
+        .chapter-title {
+            font-size: 2em;
+            color: #FFB74D;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        /* 音频播放器 - 优化版 */
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 32px;
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FFB74D 0%, #FF8A65 100%);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            box-shadow: 0 6px 20px rgba(255, 138, 101, 0.4);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 28px rgba(255, 138, 101, 0.6);
+        }
+
+        .play-btn:active {
+            transform: scale(0.95);
+        }
+
+        .play-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .play-btn.playing svg:first-child {
+            display: none;
+        }
+
+        .play-btn:not(.playing) svg:last-child {
+            display: none;
+        }
+
+        .audio-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .audio-progress {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            touch-action: none;
+        }
+
+        .audio-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #FFB74D 0%, #FF8A65 100%);
+            width: 0%;
+            transition: width 0.1s linear;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .audio-progress-bar::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .audio-progress:hover .audio-progress-bar::after,
+        .audio-progress:active .audio-progress-bar::after {
+            opacity: 1;
+        }
+
+        .audio-time {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* 正文内容 */
+        .chapter-content {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 2;
+            font-size: 1.1em;
+        }
+
+        .chapter-content p {
+            margin-bottom: 24px;
+            text-indent: 2em;
+        }
+
+        /* 导航按钮 */
+        .chapter-nav {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 16px;
+            align-items: center;
+            margin-top: 48px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 24px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            color: white;
+            text-decoration: none;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95em;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 183, 77, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.disabled {
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .nav-btn-prev {
+            justify-self: start;
+        }
+
+        .nav-btn-next {
+            justify-self: end;
+        }
+
+        .nav-btn-home {
+            justify-self: center;
+        }
+
+        /* 响应式设计 - 优化移动端 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 24px 16px;
+            }
+
+            .chapter-card {
+                padding: 24px 20px;
+                border-radius: 24px;
+            }
+
+            .chapter-title {
+                font-size: 1.5em;
+            }
+
+            .chapter-content {
+                font-size: 1em;
+                line-height: 1.9;
+            }
+
+            .audio-player {
+                gap: 12px;
+                padding: 16px;
+            }
+
+            .play-btn {
+                width: 52px;
+                height: 52px;
+            }
+
+            .play-btn svg {
+                width: 22px;
+                height: 22px;
+            }
+
+            .audio-progress {
+                height: 10px;
+            }
+
+            .audio-progress-bar::after {
+                width: 18px;
+                height: 18px;
+                right: -8px;
+            }
+
+            .audio-time {
+                font-size: 0.85em;
+            }
+
+            .chapter-nav {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-btn-prev,
+            .nav-btn-next,
+            .nav-btn-home {
+                justify-self: stretch;
+            }
+        }
+
+        /* 加载动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-nav">
+            <a href="index.html" class="back-to-index">
+                ← 返回目录
+            </a>
+        </div>
+
+        <div class="chapter-card">
+            <div class="chapter-header">
+                <span class="chapter-number">第五章</span>
+                <h1 class="chapter-title">小墨的画作</h1>
+            </div>
+
+            <!-- 音频播放器 -->
+            <div class="audio-player">
+                <button class="play-btn" id="playBtn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24">
+                        <path d="M6 4h4v16H6zM14 4h4v16h-4z"/>
+                    </svg>
+                </button>
+                
+                <div class="audio-info">
+                    <div class="audio-progress" id="progressBar">
+                        <div class="audio-progress-bar" id="progressFill"></div>
+                    </div>
+                    <div class="audio-time">
+                        <span id="currentTime">0:00</span>
+                        <span id="duration">4:47</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 正文内容 -->
+            <div class="chapter-content">
+                <p>小团队越来越热闹了。点点、泡泡、珍珠、阿贝和莉莉已经成为了最好的朋友。</p><p>这天，他们在珊瑚礁附近玩捉迷藏。轮到点点找的时候，他游到了一个平时很少去的地方——一个僻静的小洞穴。</p><p>洞穴里很暗，但墙壁上却有一些奇怪的图案。点点凑近一看，发现那些是用墨汁画的画！</p><p>画上有鱼儿、珊瑚、海星……每一幅都栩栩如生！</p><p>"好漂亮……"点点忍不住赞叹。</p><p>"你……你喜欢吗？"一个小小的声音从洞穴深处传来。</p><p>点点吓了一跳。一只小章鱼从岩石后面探出头来。他有着紫色的身体和八条灵活的触手，看起来很害羞。</p><p>"对不起，我不是故意闯进来的……"点点连忙道歉。</p><p>"没……没关系。"小章鱼说，"我叫小墨。这些画都是我画的。"</p><p>"你画得真好！"点点真诚地说，"我从没见过这么美的画！"</p><p>小墨的脸(如果章鱼有脸的话)似乎红了："真的吗？其实……我从来没有给别人看过。"</p><p>"为什么？"</p><p>"因为……"小墨低下头，"因为我不太会和别人说话。我总是一个人待着，画画是我唯一的朋友。"</p><p>点点心里一动。他想起了以前的自己——那个总是躲在沙子里，不敢和别人交流的自己。</p><p>"我懂，"点点说，"我以前也是这样。但是后来，我遇到了泡泡，遇到了珍珠、阿贝和莉莉。他们教会我，走出去，世界会更精彩。"</p><p>"可是我……"小墨犹豫着。</p><p>"来吧，"点点伸出尾巴，"我介绍我的朋友给你认识。他们都很好的！"</p><p>在点点的鼓励下，小墨跟着他离开了洞穴。其他朋友看到小墨，都很热情地打招呼。</p><p>起初，小墨非常紧张。他的触手紧紧缠在一起，一句话也说不出来。</p><p>但是，当莉莉温柔地说"你好"，当泡泡兴奋地说"欢迎加入"，当阿贝笨拙地伸出钳子想握手，当珍珠微笑着说"很高兴认识你"……</p><p>小墨的心慢慢放松了。</p><p>"其实……"小墨鼓起勇气说，"我想为你们每个人画一幅画。可以吗？"</p><p>"真的吗？太好了！"大家都很兴奋。</p><p>接下来几天，小墨开始认真观察每一个朋友。</p><p>他画了泡泡追逐阳光的样子，画里的泡泡就像一个小太阳，充满活力。</p><p>他画了珍珠静静躺在石头上的样子，画里的珍珠闪着温柔的光，让人感到平静。</p><p>他画了阿贝举起大石头保护大家的样子，画里的阿贝像一位勇士，充满力量。</p><p>他画了莉莉在夕阳下跳舞的样子，画里的莉莉优雅而梦幻。</p><p>最后，他画了点点。画里的点点从沙子里探出头来，眼睛里充满了对世界的好奇和期待。</p><p>"这是我刚认识你时的样子，"小墨说，"那时的你，虽然害羞，但眼睛里有光。那个光，就是希望。"</p><p>点点看着画，眼眶湿润了。</p><p>"谢谢你，小墨。"点点说，"你知道吗？你的画不只是画，它们记录了我们最美好的时刻。"</p><p>"对啊，"泡泡说，"小墨，你真有才华！"</p><p>小墨不好意思地摆摆触手："其实……我只是画出了我看到的你们。你们本来就很美好。"</p><p>"那是因为你有一双善于发现美的眼睛，"珍珠说。</p><p>从那以后，小墨不再独自躲在洞穴里了。他和大家一起玩耍、探险，用他的画记录下每一个美好的瞬间。</p><p>而他的洞穴，也变成了大家的秘密基地。墙上的画越来越多，每一幅都讲述着一个温暖的故事。</p><p>点点常常会去洞穴里看那些画。每次看到它们，他都会想起那些快乐的时光，想起和朋友们在一起的每一个瞬间。</p><p>"有些东西会消失，"小墨曾经说，"但只要画下来，就能永远留住。"</p><p>是啊，友谊也是这样。只要用心珍惜，就能永远留在心里。</p>
+            </div>
+
+            <!-- 章节导航 -->
+            <div class="chapter-nav">
+                <a href="chapter-4.html" class="nav-btn nav-btn-prev">← 上一章</a>
+                
+                <a href="index.html" class="nav-btn nav-btn-home">📚 目录</a>
+                
+                <a href="chapter-6.html" class="nav-btn nav-btn-next">下一章 →</a>
+            </div>
+        </div>
+    </div>
+
+    <audio id="chapterAudio" preload="metadata">
+        <source src="chapter5-audio-clean.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('chapterAudio');
+        const playBtn = document.getElementById('playBtn');
+        const progressBar = document.getElementById('progressBar');
+        const progressFill = document.getElementById('progressFill');
+        const currentTimeEl = document.getElementById('currentTime');
+        const durationEl = document.getElementById('duration');
+
+        // 格式化时间（统一为 mm:ss 格式）
+        function formatTime(seconds) {
+            if (isNaN(seconds) || seconds === 0) return '0:00';
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return mins + ':' + (secs < 10 ? '0' + secs : secs);
+        }
+
+        // 加载元数据后更新时长显示
+        audio.addEventListener('loadedmetadata', () => {
+            durationEl.textContent = formatTime(audio.duration);
+        });
+
+        // 播放/暂停
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.classList.add('playing');
+            } else {
+                audio.pause();
+                playBtn.classList.remove('playing');
+            }
+        });
+
+        // 更新进度条
+        audio.addEventListener('timeupdate', () => {
+            const progress = (audio.currentTime / audio.duration) * 100;
+            progressFill.style.width = progress + '%';
+            currentTimeEl.textContent = formatTime(audio.currentTime);
+        });
+
+        // 点击进度条跳转（支持触摸）
+        function seekAudio(e) {
+            const rect = progressBar.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const percent = (clientX - rect.left) / rect.width;
+            audio.currentTime = Math.max(0, Math.min(1, percent)) * audio.duration;
+        }
+
+        progressBar.addEventListener('click', seekAudio);
+        progressBar.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            seekAudio(e);
+        });
+
+        // 音频结束
+        audio.addEventListener('ended', () => {
+            playBtn.classList.remove('playing');
+            progressFill.style.width = '0%';
+        });
+    </script>
+</body>
+</html>
